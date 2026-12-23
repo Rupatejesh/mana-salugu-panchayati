@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SALUGU 360° Monochrome Logo">
+  <title>SALUGU 360° — Monochrome Variant</title>
+  <defs>
+    <clipPath id="s360-m-clip">
+      <circle cx="128" cy="128" r="102" />
+    </clipPath>
+  </defs>
+  <circle cx="128" cy="128" r="118" fill="none" stroke="#1c1f1d" stroke-width="6" />
+  <circle cx="128" cy="128" r="103" fill="none" stroke="#1c1f1d" stroke-width="2.5" />
+  <g clip-path="url(#s360-m-clip)" fill="none" stroke="#1c1f1d" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="128" cy="108" r="30" stroke-width="3" stroke-dasharray="6 4" />
+    <path d="M22,150 Q66,106 108,136 T194,122 Q218,112 238,144" stroke-width="4" />
+    <path d="M22,172 Q78,140 128,158 T238,154" stroke-width="4" />
+    <path d="M22,190 Q128,176 238,190 L238,236 L22,236 Z" fill="#1c1f1d" stroke="none" />
+    <ellipse cx="128" cy="136" rx="44" ry="20" fill="#1c1f1d" stroke="none" />
+    <rect x="122" y="150" width="12" height="38" fill="#1c1f1d" stroke="none" />
+    <path d="M60,182 L75,170 L90,182 Z M166,182 L181,170 L196,182 Z" fill="#1c1f1d" stroke="none" />
+    <circle cx="114" cy="206" r="4.5" fill="#ffffff" stroke="none" />
+    <circle cx="128" cy="203" r="5" fill="#ffffff" stroke="none" />
+    <circle cx="142" cy="206" r="4.5" fill="#ffffff" stroke="none" />
+    <path d="M88,218 Q128,232 168,218" stroke="#ffffff" stroke-width="2.5" />
+  </g>
+</svg>

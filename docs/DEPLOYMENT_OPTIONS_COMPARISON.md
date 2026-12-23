@@ -1,0 +1,9 @@
+# Deployment Options Comparison — SALUGU 360° (Phase 19)
+
+| Option                              | Frontend                                             | Backend                                                    | Database                    | Free Tier / Cost     | Pros & Limitations                                                                                      |
+| :---------------------------------- | :--------------------------------------------------- | :--------------------------------------------------------- | :-------------------------- | :------------------- | :------------------------------------------------------------------------------------------------------ |
+| **Option A (Recommended Starter)**  | Vercel / Cloudflare Pages / Netlify (static `dist/`) | Render / Railway / Fly.io (Node 22 or `server/Dockerfile`) | Existing MongoDB Atlas `M0` | **₹0/month starter** | Fast global CDN, auto HTTPS; free backend instances may sleep (cold-start `10–40s`).                    |
+| **Option B (Single-VPS Container)** | Nginx + `client/Dockerfile`                          | `server/Dockerfile` via `docker-compose.yml`               | Existing MongoDB Atlas `M0` | Low monthly VPS cost | Zero cold starts, full Nginx reverse proxy control; requires OS patching & TLS renewal (Caddy/Certbot). |
+| **Option C (No Kubernetes Needed)** | —                                                    | —                                                          | —                           | —                    | Explicitly deferred — unnecessary operational cost & complexity for a Gram Panchayat modular monolith.  |
+
+> **Recommendation:** Start with **Option A** (zero recurring cost during early independent launch), keeping `docker-compose.yml` ready for seamless migration to **Option B** once real citizen traffic grows. No paid accounts or deployments have been created.

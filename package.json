@@ -1,0 +1,20 @@
+{
+  "name": "mana-salugu-panchayati",
+  "version": "0.2.0",
+  "private": true,
+  "description": "SALUGU 360° — Independent bilingual digital governance ecosystem for Salugu Gram Panchayat (MERN modular monolith)",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "start:server": "npm --prefix server run start",
+    "build:client": "npm --prefix client run build",
+    "lint": "npm --prefix server run lint && npm --prefix client run lint",
+    "test:server": "npm --prefix server run test",
+    "test:client": "npm --prefix client run test"
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SALUGU 360° Dark Logo">
+  <title>SALUGU 360° — Dark Variant</title>
+  <defs>
+    <clipPath id="s360-d-clip">
+      <circle cx="128" cy="128" r="102" />
+    </clipPath>
+  </defs>
+  <circle cx="128" cy="128" r="120" fill="none" stroke="#0c2318" stroke-width="5" />
+  <circle cx="128" cy="128" r="110" fill="none" stroke="#123524" stroke-width="2" stroke-dasharray="16 8" opacity="0.65" />
+  <circle cx="128" cy="128" r="103" fill="#faf7f2" stroke="#0c2318" stroke-width="2.5" />
+  <g clip-path="url(#s360-d-clip)">
+    <circle cx="128" cy="112" r="34" fill="#123524" opacity="0.16" />
+    <path d="M20,148 Q64,104 106,134 T192,122 Q218,112 238,144 L238,236 L20,236 Z" fill="#1f5137" opacity="0.32" />
+    <path d="M20,164 Q76,130 128,152 T238,148 L238,236 L20,236 Z" fill="#123524" opacity="0.58" />
+    <path d="M20,188 Q128,172 238,188 L238,236 L20,236 Z" fill="#0c2318" />
+    <path d="M58,178 L74,166 L90,178 Z M166,178 L182,166 L198,178 Z" fill="#0c2318" />
+    <rect x="62" y="178" width="24" height="12" fill="#faf7f2" />
+    <rect x="170" y="178" width="24" height="12" fill="#faf7f2" />
+    <path d="M120,192 Q123,164 121,148 L135,148 Q133,164 136,192 Z" fill="#faf7f2" />
+    <ellipse cx="128" cy="134" rx="46" ry="22" fill="#0c2318" />
+    <ellipse cx="128" cy="126" rx="30" ry="15" fill="#1f5137" />
+    <circle cx="114" cy="204" r="4" fill="#faf7f2" />
+    <circle cx="128" cy="202" r="4.5" fill="#faf7f2" />
+    <circle cx="142" cy="204" r="4" fill="#faf7f2" />
+    <path d="M88,216 Q128,230 168,216" fill="none" stroke="#faf7f2" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+</svg>

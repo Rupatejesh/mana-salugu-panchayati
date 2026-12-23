@@ -1,0 +1,24 @@
+# Final Acceptance Report — SALUGU 360° (`v1.0.0-rc.1`)
+
+> **Date:** December 23, 2026 · **Status:** **RELEASE CANDIDATE `v1.0.0-rc.1` READY FOR ANTHEM INTEGRATION & DOCKER RUNTIME CHECK** (Grand Reveal intentionally postponed until official Mana Salugu Anthem assets are integrated and verified)
+
+## Acceptance Matrix
+
+| Criterion                                                       |       Status        | Evidence                                                                                                                                                               |
+| :-------------------------------------------------------------- | :-----------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Zero fabricated official village/financial/GIS/event/photo data |     ✅ Accepted     | Live Atlas `salugu360` audited (`0` fake local records)                                                                                                                |
+| Live MongoDB Atlas strict-TLS connectivity                      |     ✅ Accepted     | `connected: true`, `dbName: "salugu360"`, `117.252.52.167/32`                                                                                                          |
+| Backend unit + integration tests                                |     ✅ Accepted     | **`15/15` files · `76/76` passed**                                                                                                                                     |
+| Frontend lint + EN/TE parity + production build                 |     ✅ Accepted     | **`0` errors · `1/1` parity · `8.79s` build**                                                                                                                          |
+| Playwright E2E suite (real Chrome, live Atlas)                  |     ✅ Verified     | `v1.0.0-rc.1` unified run recorded in `TEST_REPORT.md`                                                                                                                 |
+| Formal Lighthouse & WCAG 2.2 AA                                 |     ✅ Accepted     | `100` A11y (all `14` audits), `96` BP, `100` public SEO, `93–100` Desktop Perf, `0` `axe-core` violations, `0` overflow `320–1920px`                                   |
+| Security & dependency audits                                    |     ✅ Accepted     | OWASP probe green, explicit prod Helmet CSP, **`0` prod vulns**                                                                                                        |
+| Grand Launch Welcome & Anthem Player                            |     ✅ Accepted     | Skippable, reduced-motion safe, zero autoplay                                                                                                                          |
+| Package & lockfile version consistency (`1.0.0-rc.1`)           |     ✅ Accepted     | `package.json`, `package-lock.json` (`server` & `client`), `app.js`, `system.routes.js`, `openapi.js`, `docker-compose.yml` aligned                                    |
+| Anthem asset drop-in folders & instructions (`KI-12`)           |     ✅ Prepared     | `client/public/audio/README.md`, `client/public/images/README.md`, `ANTHEM_ASSET_REQUIREMENTS.md`, `ANTHEM_INTEGRATION_GUIDE.md` ready (zero placeholder audio/images) |
+| Official Mana Salugu Anthem assets (`KI-12`)                    |   ⏸ Owner Pending   | Playback cleanly disabled until authorized song supplied                                                                                                               |
+| Docker Engine builds (`KI-13`)                                  |   ⏸ Owner Pending   | Docker Desktop Engine stopped during Phase 19–20; Compose validated (`COMPOSE_EXIT=0`)                                                                                 |
+| External reviews (`KI-01`, `KI-08`–`KI-10`)                     | ⏸ External Pending  | Documented honestly in `FINAL_OWNER_ACTION_CHECKLIST.md`                                                                                                               |
+| GitHub push & public deployment                                 | ⏸ Approval Required | **NOT executed** — strictly awaiting explicit owner authorization                                                                                                      |
+
+> **Next Gate:** Once you supply the authorized **Mana Salugu Anthem** assets (see `docs/ANTHEM_INTEGRATION_GUIDE.md`) and start **Docker Desktop** (for live container & `--profile test-db` replica-set verification), we will run full playback, navigation, mobile, accessibility, performance, and container checks — and then ask your permission to launch the local **Grand Reveal**. No frontend preview links have been shared yet.

@@ -1,0 +1,52 @@
+{
+  "name": "salugu360-server",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "SALUGU 360° REST API backend (Express 5 + Mongoose 9 modular monolith)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "seed": "node src/seeds/seedFoundation.js",
+    "seed:samples": "node src/seeds/seedFoundation.js --with-samples",
+    "seed:legal": "node src/seeds/seedLegal.js",
+    "seed:schemes": "node src/seeds/seedSchemes.js",
+    "seed:community": "node src/seeds/seedCommunity.js",
+    "seed:heritage": "node src/seeds/seedHeritage.js",
+    "fix:sickle-cell": "node src/seeds/fixSickleCellCopy.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "compression": "^1.8.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.0.0",
+    "pino": "^9.7.0",
+    "pino-http": "^10.5.0",
+    "socket.io": "^4.8.4",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "eslint": "^9.28.0",
+    "globals": "^16.2.0",
+    "mongodb-memory-server": "^12.1.0",
+    "prettier": "^3.5.3",
+    "socket.io-client": "^4.8.4",
+    "supertest": "^7.1.1",
+    "vitest": "^5.1.2"
+  }
+}

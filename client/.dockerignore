@@ -1,0 +1,16 @@
+node_modules
+dist
+.env
+.env.*
+npm-debug.log*
+*.log
+.git
+.gitignore
+e2e
+tests
+test-results
+playwright-report
+coverage
+*.md
+Dockerfile*
+.dockerignore

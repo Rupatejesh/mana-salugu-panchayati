@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SALUGU 360° Primary Logo">
+  <title>SALUGU 360° — Mana Salugu Panchayati</title>
+  <defs>
+    <clipPath id="s360-circle">
+      <circle cx="128" cy="128" r="102" />
+    </clipPath>
+    <linearGradient id="s360-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#123524" />
+      <stop offset="52%" stop-color="#1f5137" />
+      <stop offset="100%" stop-color="#f4edd9" />
+    </linearGradient>
+    <linearGradient id="s360-sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7dc88" />
+      <stop offset="100%" stop-color="#c9932b" />
+    </linearGradient>
+    <linearGradient id="s360-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5c158" />
+      <stop offset="50%" stop-color="#9a7426" />
+      <stop offset="100%" stop-color="#d9b24c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer 360° gold ring (open compass ticks, not a government seal) -->
+  <circle cx="128" cy="128" r="120" fill="none" stroke="url(#s360-ring)" stroke-width="5" />
+  <circle cx="128" cy="128" r="110" fill="none" stroke="#1f5137" stroke-width="2" stroke-dasharray="16 8" opacity="0.7" />
+  <circle cx="128" cy="128" r="103" fill="#faf7f2" stroke="url(#s360-ring)" stroke-width="3" />
+
+  <!-- Circular village scene -->
+  <g clip-path="url(#s360-circle)">
+    <!-- Sky backdrop -->
+    <rect x="24" y="24" width="208" height="208" fill="url(#s360-sky)" />
+
+    <!-- Golden sunrise & soft rays -->
+    <g opacity="0.28" stroke="#f7dc88" stroke-width="2.5" stroke-linecap="round">
+      <line x1="128" y1="98" x2="128" y2="42" />
+      <line x1="128" y1="98" x2="88" y2="54" />
+      <line x1="128" y1="98" x2="168" y2="54" />
+      <line x1="128" y1="98" x2="62" y2="78" />
+      <line x1="128" y1="98" x2="194" y2="78" />
+    </g>
+    <circle cx="128" cy="112" r="36" fill="url(#s360-sun)" />
+
+    <!-- Eastern Ghats layered mountains -->
+    <path d="M20,146 Q62,102 104,132 T190,122 Q216,112 238,142 L238,236 L20,236 Z" fill="#1f5137" />
+    <path d="M20,162 Q72,126 128,150 T238,146 L238,236 L20,236 Z" fill="#123524" />
+    <path d="M20,178 Q88,158 148,174 T238,168 L238,236 L20,236 Z" fill="#0c2318" />
+
+    <!-- Village ground base -->
+    <ellipse cx="128" cy="204" rx="116" ry="38" fill="#5c3a21" />
+    <path d="M22,190 Q128,172 234,190 L234,236 L22,236 Z" fill="#6b4423" />
+    <!-- Subtle earthen road winding toward tree -->
+    <path d="M110,232 Q122,202 128,184 Q134,202 146,232 Z" fill="#d4b483" opacity="0.6" />
+
+    <!-- Traditional village houses (left & right) -->
+    <g>
+      <path d="M58,178 L74,166 L90,178 Z" fill="#b84a2d" />
+      <rect x="62" y="178" width="24" height="14" rx="1" fill="#f4edd9" />
+      <rect x="71" y="183" width="6" height="9" fill="#5c3a21" />
+    </g>
+    <g>
+      <path d="M166,178 L182,166 L198,178 Z" fill="#b84a2d" />
+      <rect x="170" y="178" width="24" height="14" rx="1" fill="#f4edd9" />
+      <rect x="179" y="183" width="6" height="9" fill="#5c3a21" />
+    </g>
+
+    <!-- Majestic Banyan tree (centerpiece) -->
+    <g>
+      <!-- Trunk & roots -->
+      <path d="M120,192 Q123,166 121,148 L135,148 Q133,166 136,192 Q128,195 120,192 Z" fill="#4f2f18" />
+      <path d="M121,182 Q112,190 107,194" fill="none" stroke="#4f2f18" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M135,182 Q144,190 149,194" fill="none" stroke="#4f2f18" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Aerial hanging roots -->
+      <path d="M104,152 Q103,170 105,188 M112,154 Q112,170 113,184 M144,154 Q144,170 143,184 M152,152 Q153,170 151,188" fill="none" stroke="#6b4423" stroke-width="1.8" opacity="0.9" />
+      <!-- Lush canopy layers -->
+      <ellipse cx="128" cy="136" rx="46" ry="22" fill="#0f2d1e" />
+      <ellipse cx="102" cy="138" rx="22" ry="16" fill="#18442f" />
+      <ellipse cx="154" cy="138" rx="22" ry="16" fill="#18442f" />
+      <ellipse cx="128" cy="126" rx="34" ry="18" fill="#1f5137" />
+      <ellipse cx="118" cy="121" rx="16" ry="9" fill="#2c6e49" opacity="0.85" />
+      <ellipse cx="140" cy="123" rx="14" ry="8" fill="#2c6e49" opacity="0.85" />
+    </g>
+
+    <!-- Community unity motif (3 serene stylized figures / dots arc) -->
+    <g fill="#f4edd9" stroke="#5c3a21" stroke-width="0.6">
+      <circle cx="114" cy="204" r="4" />
+      <path d="M106,216 Q114,208 122,216 Z" />
+      <circle cx="128" cy="202" r="4.5" fill="#f7dc88" />
+      <path d="M119,217 Q128,207 137,217 Z" fill="#f7dc88" />
+      <circle cx="142" cy="204" r="4" />
+      <path d="M134,216 Q142,208 150,216 Z" />
+    </g>
+    <!-- Soft golden unity arc underneath -->
+    <path d="M88,216 Q128,232 168,216" fill="none" stroke="#e5c158" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Subtle 360° degree tick marks -->
+  <g stroke="#9a7426" stroke-width="2.5" stroke-linecap="round">
+    <line x1="128" y1="3" x2="128" y2="11" />
+    <line x1="128" y1="245" x2="128" y2="253" />
+    <line x1="3" y1="128" x2="11" y2="128" />
+    <line x1="245" y1="128" x2="253" y2="128" />
+  </g>
+</svg>

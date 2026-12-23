@@ -1,0 +1,13 @@
+# SALUGU 360° — Crawler Policy
+# Private citizen, staff, and auth routes MUST never be indexed.
+# Note: Replace Sitemap domain with approved production domain before public launch.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /portal
+Disallow: /ward-admin
+Disallow: /notifications
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password

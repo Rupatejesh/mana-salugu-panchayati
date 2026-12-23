@@ -1,0 +1,1124 @@
+{
+  "brand": {
+    "name": "SALUGU 360°",
+    "tagline": "Every Home. Every Voice. Every Ward.",
+    "secondary": "Connecting Communities. Protecting Rights. Transforming Governance."
+  },
+  "banner": {
+    "independent": "Independent Digital Governance Initiative — Not an official government website unless formally authorized."
+  },
+  "a11y": {
+    "skipToMain": "Skip to main content",
+    "textSmaller": "Decrease text size",
+    "textReset": "Reset text size",
+    "textLarger": "Increase text size",
+    "contrast": "High contrast",
+    "motion": "Reduce motion"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "profile": "Panchayat Profile",
+    "demographics": "Demographics",
+    "wards": "Wards",
+    "grievances": "Grievances",
+    "rights": "Tribal Rights",
+    "schemes": "Schemes",
+    "gramSabha": "Gram Sabha",
+    "development": "Development",
+    "emergency": "Emergency",
+    "reportIssue": "Report Issue",
+    "signIn": "Sign In",
+    "portal": "Portal",
+    "menu": "Toggle navigation menu",
+    "heritage": "Heritage"
+  },
+  "status": {
+    "checking": "Checking API…",
+    "apiOnlineDbConnected": "API Online · DB Connected",
+    "apiOnlineDbPending": "API Online · DB Not Configured",
+    "apiOnlineDbDown": "API Online · DB Disconnected",
+    "apiOffline": "Backend Unreachable",
+    "retry": "Retry"
+  },
+  "badges": {
+    "verified": "Verified",
+    "pending_verification": "Pending Verification",
+    "development_sample": "Development Sample",
+    "offline": "Offline"
+  },
+  "home": {
+    "phaseBadge": "Phase 13 · Community Development Hubs",
+    "heroTitle": "Every Home. Every Voice. Every Ward.",
+    "heroSubtitle": "A bilingual, verified-first civic platform designed for Salugu Gram Panchayat, Alluri Sitharama Raju District, Andhra Pradesh.",
+    "ctaWards": "Explore Ward Directory",
+    "ctaRights": "Know Tribal Rights",
+    "profileHeading": "Panchayat Foundation Profile",
+    "loadingProfile": "Loading public profile from API…",
+    "errorProfile": "Could not reach the backend API. Make sure the server is running on port 5000.",
+    "districtLabel": "District",
+    "mandalLabel": "Mandal",
+    "pincodeLabel": "Pincode",
+    "statusLabel": "Data Status",
+    "populationLabel": "GP Population",
+    "pendingValue": "Pending official verification",
+    "verificationNoticePending": "Preliminary identifiers (e.g., GP LGD code 212197, Mandal, ward count 18 vs ~17 habitations, and GP-wide Census totals) must be verified against lgdirectory.gov.in and egramswaraj.gov.in before public release.",
+    "modulesHeading": "Planned Ecosystem Modules",
+    "modulesSub": "Built in disciplined vertical slices with verified data, RBAC security, and automated tests.",
+    "phaseNote": "Planned for"
+  },
+  "about": {
+    "title": "About Salugu Gram Panchayat",
+    "subtitle": "An independent, community-centered digital governance initiative for the Eastern Ghats communities of Alluri Sitharama Raju District.",
+    "visionTitle": "Our Vision",
+    "visionBody": "To build a trustworthy, culturally respectful, and accessible digital model that helps every household understand public rights, discover schemes, participate in development awareness, and strengthen transparent local governance.",
+    "missionTitle": "Our Mission",
+    "missionBody": "To unite bilingual public information (Telugu and English), grievance tracking, tribal constitutional awareness, Gram Sabha updates, and emergency directories with strict privacy protection and honest data verification.",
+    "pillarsHeading": "Core Guiding Principles",
+    "pillar1Title": "Verified-First Public Data",
+    "pillar1Desc": "Every record carries provenance status. Unverified data is visibly flagged — never invented or presented as official fact.",
+    "pillar2Title": "Community & Tribal Respect",
+    "pillar2Desc": "Respects tribal knowledge, PESA self-governance, cultural consent, and plain-language Telugu accessibility.",
+    "pillar3Title": "Privacy & Security by Design",
+    "pillar3Desc": "Aligned with India's DPDP Act 2023: minimum data collection, no Aadhaar/bank storage, and strong access controls.",
+    "independentHeading": "Independent Initiative Notice",
+    "independentBody": "SALUGU 360° is not an official government website unless formal authorization is obtained. Digital suggestions and platform tracking never replace statutory Gram Sabha decisions or official government portals."
+  },
+  "profile": {
+    "title": "Panchayat Profile",
+    "subtitle": "Live administrative profile retrieved from the SALUGU 360° backend with transparent provenance tags.",
+    "sourceLabel": "Source",
+    "stateLabel": "State",
+    "lgdLabel": "GP LGD Code",
+    "lgdPending": "Pending verification (candidate: 212197)",
+    "wardCountLabel": "Declared Wards",
+    "wardPending": "Pending verification (initial plan: 18)",
+    "noteHeading": "Verification Notes"
+  },
+  "demographics": {
+    "title": "Demographics & Data Verification",
+    "subtitle": "Zero fabricated population figures. Aggregate official statistics are displayed only after primary verification.",
+    "gpSectionTitle": "Salugu Gram Panchayat (Entire GP)",
+    "gpSectionDesc": "GP-wide totals must aggregate all constituent villages and habitations officially listed under Salugu Gram Panchayat.",
+    "totalPopulation": "Total GP Population",
+    "totalHouseholds": "Total Households",
+    "stPopulation": "Scheduled Tribe (ST) Population",
+    "literacyRate": "Literacy Rate",
+    "distinctionTitle": "Important Distinction: Revenue Village vs. Entire Gram Panchayat",
+    "distinctionBody": "Secondary directories report Census 2011 figures of 351 population and 100 households for Salugu revenue village alone (LGD/Census code 584765). Those numbers do NOT represent the entire Salugu Gram Panchayat (candidate GP LGD code 212197), which administers multiple surrounding habitations. Verified GP-wide totals will be published only after checking official Census India PCA tables and Paderu Mandal records."
+  },
+  "emergency": {
+    "title": "Emergency Contacts & Helplines",
+    "subtitle": "Statutory national and Andhra Pradesh emergency numbers. Please confirm local facility numbers before relying on them in critical situations.",
+    "callNow": "Call",
+    "localTitle": "Local Salugu / Paderu Facility Numbers",
+    "localBody": "Direct contacts for the nearest Primary Health Centre (PHC), Community Health Centre (CHC), Paderu Police Station, Gram Panchayat Office, and ITDA Paderu desk are intentionally left unpublished until verified directly against official ASR District records.",
+    "lines": {
+      "national": {
+        "name": "National Emergency",
+        "desc": "Unified emergency response (Police, Fire, Medical)."
+      },
+      "ambulance": {
+        "name": "Ambulance Services",
+        "desc": "Emergency medical transport across Andhra Pradesh."
+      },
+      "police": {
+        "name": "Police",
+        "desc": "Immediate law-enforcement emergency assistance."
+      },
+      "fire": {
+        "name": "Fire & Rescue",
+        "desc": "Fire, rescue, and disaster emergencies."
+      },
+      "health": {
+        "name": "AP Health Helpline",
+        "desc": "Non-critical public health information & guidance."
+      },
+      "childline": {
+        "name": "Childline",
+        "desc": "24/7 child protection and emergency support."
+      },
+      "women": {
+        "name": "Women Helpline",
+        "desc": "Support and safety assistance for women in distress."
+      },
+      "cyber": {
+        "name": "Cyber Crime Helpline",
+        "desc": "Report online financial fraud and cyber incidents."
+      }
+    }
+  },
+  "sources": {
+    "title": "Data Sources & Verification",
+    "subtitle": "Live database transparency and the official primary repositories permitted for SALUGU 360°.",
+    "liveTitle": "Live Collection Verification Counts",
+    "liveDesc": "Aggregated directly from the active MongoDB database — never hardcoded or estimated.",
+    "liveDbBadge": "Live MongoDB",
+    "dbOfflineBadge": "Database Disconnected",
+    "dbUnavailableNote": "MongoDB is currently disconnected, so live counts are hidden rather than fabricated. Once Atlas reconnects, this table populates automatically.",
+    "colCollection": "Module",
+    "colTotal": "Total",
+    "reposHeading": "Approved Primary Source Repositories",
+    "reposDesc": "Only official government portals, statutory legislation, and verified institutional records may promote data to Verified status.",
+    "repos": {
+      "indiaCode": "Official Central & State Acts, Regulations, and Amendments.",
+      "lgd": "Authoritative Local Government Directory codes for GPs and villages.",
+      "egramswaraj": "Panchayat plans (GPDP), resolutions, and public works records.",
+      "mota": "Forest Rights Act (FRA 2006), PESA guidance, and tribal welfare.",
+      "mopr": "Gram Sabha guidelines, Panchayati Raj schemes, and governance.",
+      "itda": "Integrated Tribal Development Agency — Paderu regional updates.",
+      "nalsa": "Legal Services Authorities Act — free legal aid resources.",
+      "meity": "Digital Personal Data Protection (DPDP) Act 2023 & Rules 2025."
+    }
+  },
+  "legalDocs": {
+    "lastUpdatedLabel": "Last updated",
+    "privacy": {
+      "title": "Privacy Policy",
+      "subtitle": "Designed with India's DPDP Act 2023 and DPDP Rules 2025 principles.",
+      "sections": [
+        {
+          "heading": "1. Data Minimization",
+          "body": "We collect only what is strictly needed (such as name, email, optional phone, and language preference for registered accounts). We never ask for Aadhaar numbers, bank details, caste certificates, OTPs, or medical records."
+        },
+        {
+          "heading": "2. Consent & Control",
+          "body": "Account registration requires unbundled privacy consent. Optional email notifications are disabled by default and can be toggled anytime from your Citizen Portal."
+        },
+        {
+          "heading": "3. Session Security",
+          "body": "Access tokens remain in browser memory only and expire after 15 minutes. Persistent sessions rely on HttpOnly refresh cookies whose hashes rotate in the database."
+        },
+        {
+          "heading": "4. Right to Erasure (DPDP)",
+          "body": "You may permanently delete and anonymize your name, email, and phone anytime from your Citizen Portal. Non-PII audit event records are retained strictly for security accountability."
+        },
+        {
+          "heading": "5. Third-Party Services & AI Firewall",
+          "body": "Core features work without AI. When future AI assistance is enabled, personal grievance text and citizen PII will never be sent to free-tier AI endpoints."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "subtitle": "Clear expectations for respectful, lawful civic participation.",
+      "sections": [
+        {
+          "heading": "1. Independent Platform",
+          "body": "SALUGU 360° is an independent community initiative unless formal government authorization is granted. It does not issue official certificates or approve welfare benefits."
+        },
+        {
+          "heading": "2. Responsible Submissions",
+          "body": "Users agree not to submit fraudulent reports, defamatory statements, unlawful content, malware, or another person's sensitive personal documents."
+        },
+        {
+          "heading": "3. Educational Information",
+          "body": "Legal rights summaries, agriculture notes, and healthcare resources are strictly informational and do not replace licensed lawyers, doctors, or official departments."
+        },
+        {
+          "heading": "4. Availability & Changes",
+          "body": "Features may evolve as modules are verified and released. Public records remain tagged with verification status and review dates."
+        }
+      ]
+    },
+    "accessibility": {
+      "title": "Accessibility Statement",
+      "subtitle": "Targeting WCAG 2.2 AA accessibility for rural Android devices and Telugu-first readers.",
+      "sections": [
+        {
+          "heading": "1. Built-In Controls",
+          "body": "The top toolbar supports root font scaling (A-/A/A+), High Contrast mode, Reduce Motion mode, and one-tap Telugu / English switching."
+        },
+        {
+          "heading": "2. Keyboard & Screen Readers",
+          "body": "Pages use semantic landmarks, a Tab-accessible Skip to Main Content link, clear focus outlines, proper HTML lang attributes (te / en), and accessible form error alerts."
+        },
+        {
+          "heading": "3. Low-Bandwidth Design",
+          "body": "Code-split routes, compressed CSS, lightweight SVG motifs, and lazy-loaded secondary pages support slower rural mobile networks."
+        },
+        {
+          "heading": "4. Continuous Audits",
+          "body": "Automated Chrome viewport checks run across 360px to 1920px. Dedicated automated axe and assistive-technology audits are scheduled before production launch."
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Independent Initiative Disclaimer",
+      "subtitle": "Transparent boundaries protecting community trust.",
+      "sections": [
+        {
+          "heading": "1. Not an Official Government Website",
+          "body": "Unless formal government authorization is obtained and explicitly displayed, SALUGU 360° is an independent civic technology initiative — not an official portal of Salugu Gram Panchayat, ITDA Paderu, or the Government of Andhra Pradesh."
+        },
+        {
+          "heading": "2. Grievances & Suggestions",
+          "body": "Issues submitted on this platform are tracked internally and are NOT automatically filed on official government grievance portals (e.g., Spandana/PGRS) without verified official integration."
+        },
+        {
+          "heading": "3. Gram Sabha Authority",
+          "body": "Online proposals, feedback, or informal community polls never substitute for legally valid Gram Sabha meetings or resolutions under PESA or AP Panchayati Raj laws."
+        },
+        {
+          "heading": "4. Legal & Medical Awareness",
+          "body": "Constitutional/legal articles provide plain-language educational awareness only, not personalized legal advice. Health directories do not provide medical diagnoses."
+        }
+      ]
+    }
+  },
+  "auth": {
+    "loginTitle": "Sign In",
+    "loginSubtitle": "Access your SALUGU 360° Citizen Portal",
+    "registerTitle": "Create Citizen Account",
+    "registerSubtitle": "Register securely with privacy-by-design consent",
+    "citizenRoleNotice": "Public registration always creates a standard Citizen account. Privileged roles can never be self-assigned.",
+    "fullNameLabel": "Full Name",
+    "emailLabel": "Email Address",
+    "phoneLabel": "Phone Number (optional)",
+    "phoneHint": "Optional — no SMS OTP charges are applied in MVP.",
+    "passwordLabel": "Password",
+    "passwordHint": "Minimum 8 characters with at least one letter and one number.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "privacyConsentPrefix": "I agree to data handling described in the",
+    "emailUpdatesConsent": "Send optional email notices about platform updates (you may withdraw anytime).",
+    "loginButton": "Sign In",
+    "registerButton": "Create Account",
+    "securityNote": "Access tokens stay in memory only; persistent sessions use a secure HttpOnly refresh cookie.",
+    "noAccount": "New to SALUGU 360°?",
+    "registerLink": "Create account",
+    "haveAccount": "Already have an account?",
+    "loginLink": "Sign in",
+    "forgotLink": "Forgot password?",
+    "forgotTitle": "Reset Password",
+    "forgotSubtitle": "Request a single-use 15-minute reset token",
+    "forgotButton": "Request Reset Token",
+    "forgotAccepted": "If an active account matches that email, a single-use reset token request has been recorded. Email delivery requires an authorized email provider.",
+    "goToReset": "Have a reset token? Continue",
+    "resetTitle": "Set New Password",
+    "resetSubtitle": "Enter your single-use token and a strong new password",
+    "tokenLabel": "Reset Token",
+    "newPasswordLabel": "New Password",
+    "resetButton": "Update Password",
+    "resetSuccess": "Password updated and previous sessions revoked. Please sign in with your new password.",
+    "backToLogin": "Back to Sign In",
+    "validation": {
+      "nameMin": "Please enter at least 2 characters.",
+      "email": "Please enter a valid email address.",
+      "phone": "Phone may contain digits, spaces, + or -.",
+      "passwordRequired": "Password is required.",
+      "passwordMin": "Password must be at least 8 characters.",
+      "passwordStrength": "Include at least one letter and one number.",
+      "privacyRequired": "You must accept the privacy notice to register.",
+      "tokenInvalid": "Enter a valid reset token."
+    },
+    "errors": {
+      "loginFailed": "Could not sign in. Please verify your email and password.",
+      "registerFailed": "Could not create account. Please review your details and try again.",
+      "resetRequestFailed": "Could not submit reset request. Please wait and try again.",
+      "resetFailed": "Invalid or expired reset token."
+    }
+  },
+  "portal": {
+    "welcome": "Welcome",
+    "logout": "Sign Out",
+    "accountDetails": "Account Summary",
+    "editProfileTitle": "Edit Profile",
+    "saveBtn": "Save Changes",
+    "profileSaved": "Profile updated successfully.",
+    "roleLabel": "Assigned Role",
+    "langLabel": "Preferred Language",
+    "permissionsCount": "Granted Permissions",
+    "assignedWardsLabel": "Assigned Wards",
+    "privacyTitle": "Privacy & Data Controls (DPDP)",
+    "privacyDesc": "Manage optional email consent or permanently anonymize your personal data at any time.",
+    "prefsSaved": "Privacy preference saved.",
+    "prefsError": "Could not update preference.",
+    "deleteBtn": "Delete & Anonymize Account",
+    "deleteConfirm": "This permanently anonymizes your name, email, and phone and signs you out. Continue?",
+    "confirmDeleteYes": "Yes, Delete Account",
+    "cancel": "Cancel",
+    "deleteError": "Could not delete account right now.",
+    "upcomingNote": "My Grievances, Ward tools, and Saved Schemes will appear here in Phases 7–11."
+  },
+  "wards": {
+    "title": "Ward Directory",
+    "subtitle": "Structured digital profiles supporting 18+ expandable wards and habitations. Zero private household data displayed.",
+    "searchPlaceholder": "Search ward name or habitation…",
+    "showSamples": "Include development samples",
+    "wardPrefix": "Ward",
+    "viewProfile": "View ward profile",
+    "emptyTitle": "No verified wards published yet",
+    "emptyBody": "Official ward names, habitations, and aggregate statistics will appear here once verified against Paderu Mandal / SEC records.",
+    "notFoundTitle": "Ward not found",
+    "notFoundBody": "This ward number is not published yet or the database is currently disconnected.",
+    "backToDirectory": "Back to Ward Directory",
+    "statsTitle": "Aggregate Ward Indicators",
+    "populationLabel": "Ward Population",
+    "householdsLabel": "Ward Households",
+    "openIssues": "Tracked Issues",
+    "trackedWorks": "Tracked Works",
+    "infraTitle": "Public Infrastructure Summary",
+    "schools": "Schools",
+    "anganwadis": "Anganwadis",
+    "waterPoints": "Water Points",
+    "streetlights": "Streetlights",
+    "repsTitle": "Public Representatives",
+    "noReps": "Representative details pending official verification."
+  },
+  "wardAdmin": {
+    "title": "Ward Representative Dashboard",
+    "subtitle": "Scoped strictly to your assigned ward(s). Server enforces cross-ward isolation.",
+    "selectWard": "Select ward",
+    "noAssignedWards": "No wards are currently assigned to your account. Contact the Panchayat Admin.",
+    "loadError": "Could not load ward dashboard data.",
+    "openGrievances": "Open Grievances",
+    "resolvedGrievances": "Resolved Grievances",
+    "projects": "Ward Projects",
+    "updateRoadTitle": "Update Road Condition Note",
+    "roadPlaceholder": "Add a brief public note about road status in this ward…",
+    "saved": "Ward update saved.",
+    "saveError": "Could not update ward record."
+  },
+  "grievances": {
+    "title": "Citizen Grievance Portal",
+    "subtitle": "Register local issues privately with a unique tracking code and follow every verified status update.",
+    "officialDisclaimer": "Issues registered here are tracked internally on SALUGU 360° and are NOT automatically filed on official government grievance portals (e.g., Spandana / PGRS) unless formal authorization and integration are established.",
+    "tabSubmit": "Report an Issue",
+    "tabTrack": "Track Status",
+    "wardLabel": "Ward",
+    "selectWard": "Select ward…",
+    "noWardsHint": "No published wards exist in the database yet. Official wards will appear after verification.",
+    "categoryLabel": "Category",
+    "titleLabel": "Short Issue Title",
+    "descLabel": "Detailed Description",
+    "emailOptional": "Email for updates (optional, kept private)",
+    "privacyConsent": "I understand my grievance is tracked internally on SALUGU 360° and consent to storing this report without uploading Aadhaar or sensitive documents.",
+    "submitBtn": "Submit Grievance",
+    "receiptTitle": "Grievance Recorded — Save Your Credentials",
+    "copyBtn": "Copy Code & PIN",
+    "copied": "Copied!",
+    "trackingCodeLabel": "Tracking Code",
+    "lookupTokenLabel": "Lookup PIN / Token",
+    "savePinWarning": "For privacy, your lookup PIN is hashed and cannot be shown again. Please copy or write down both values.",
+    "trackBtn": "Check Status",
+    "timelineTitle": "Public Status Timeline",
+    "validation": {
+      "ward": "Please select a ward.",
+      "title": "Enter at least 5 characters.",
+      "desc": "Describe the issue in at least 10 characters.",
+      "code": "Enter a valid tracking code (e.g. SLG-2026-123456).",
+      "token": "Enter your lookup PIN."
+    },
+    "errors": {
+      "submitFailed": "Could not submit grievance. Please review your details.",
+      "trackFailed": "No matching grievance found for that code and PIN."
+    },
+    "categories": {
+      "drinking_water": "Drinking Water",
+      "roads": "Roads",
+      "drainage": "Drainage",
+      "sanitation": "Sanitation",
+      "streetlights": "Streetlights",
+      "electricity": "Electricity",
+      "public_infrastructure": "Public Infrastructure",
+      "education": "Education",
+      "healthcare": "Healthcare",
+      "welfare_schemes": "Welfare Schemes",
+      "environmental_concerns": "Environmental Concerns",
+      "land_related_concerns": "Land-Related Concerns",
+      "forest_rights_concerns": "Forest Rights Concerns",
+      "public_service_delivery": "Public Service Delivery",
+      "other": "Other Community Issue"
+    },
+    "statuses": {
+      "submitted": "Submitted",
+      "under_review": "Under Review",
+      "assigned": "Assigned",
+      "in_progress": "In Progress",
+      "resolved": "Resolved",
+      "citizen_feedback": "Citizen Feedback",
+      "closed": "Closed",
+      "reopened": "Reopened",
+      "escalated": "Escalated"
+    }
+  },
+  "rights": {
+    "title": "Tribal Constitutional & Legal Rights Centre",
+    "subtitle": "Accessible bilingual education on the Constitution, Fifth Schedule, 1/70 land protection, PESA, Forest Rights, and free legal aid.",
+    "disclaimer": "Educational awareness only — this module does NOT constitute personalized legal advice, predict outcomes, or promise automatic land restoration. Always consult official authorities or qualified legal aid advocates.",
+    "helplineCta": "Free Legal Aid: 15100",
+    "readGuide": "Open Guide",
+    "readFull": "Read Full Guide",
+    "backToCentre": "Back to Rights Centre",
+    "notFound": "Legal awareness guide not found.",
+    "statusVerified": "Verified",
+    "statusPending": "Pending Verification",
+    "primarySourcesCount": "primary source(s)",
+    "searchPlaceholder": "Search laws, Articles, 1/70, PESA, FRA, RTI…",
+    "searchBtn": "Search",
+    "clearBtn": "Clear",
+    "categoryFilterLabel": "Filter by legal topic",
+    "loadError": "Could not load legal awareness library. Check backend connectivity.",
+    "emptyResults": "No published legal guides match your current search or filter.",
+    "spotlights": {
+      "ltr": "1/70 Land Protection Centre",
+      "ltrDesc": "AP Regulations 1/1959 & 1/1970, Samatha precedent & Agency authorities.",
+      "pesa": "PESA & Gram Sabha",
+      "pesaDesc": "Village self-governance, MFP, plans & AP PESA Rules 2011.",
+      "fra": "Forest Rights (FRA 2006)",
+      "fraDesc": "IFR, CFR, FRC → Gram Sabha → SDLC → DLC claim workflow.",
+      "aid": "Free Legal Aid (15100)",
+      "aidDesc": "Legal Services Authorities Act, 1987 · NALSA & APSLSA."
+    },
+    "tabs": {
+      "library": "Legal Library",
+      "constitution": "Constitution Explorer",
+      "assistance": "Citizen Rights Guide",
+      "sources": "Primary Sources"
+    },
+    "categories": {
+      "all": "All Topics",
+      "constitutional_safeguards": "Constitutional Safeguards",
+      "land_protection": "Land Protection & 1/70",
+      "forest_rights": "Forest Rights (FRA)",
+      "gram_sabha_powers": "Gram Sabha & PESA",
+      "self_governance": "Scheduled Areas",
+      "social_justice": "SC/ST PoA & Justice",
+      "transparency_rti": "RTI & Transparency",
+      "education_employment": "Education & MGNREGA",
+      "legal_aid": "Free Legal Aid",
+      "women_children_rights": "Women & Children",
+      "cultural_preservation": "Culture & Heritage"
+    },
+    "constitution": {
+      "explorerTitle": "Interactive Constitutional Article Explorer",
+      "explorerDesc": "Select any Constitutional Article, Preamble, or Fifth Schedule provision to view linked bilingual explanations."
+    },
+    "comparisons": {
+      "scheduleTitle": "Fifth Schedule vs Sixth Schedule",
+      "aspect": "Aspect",
+      "fifth": "Fifth Schedule (AP)",
+      "sixth": "Sixth Schedule",
+      "states": "Applicable Areas",
+      "fifthStates": "Scheduled Areas in states incl. Andhra Pradesh (Art. 244(1)).",
+      "sixthStates": "Tribal areas in Assam, Meghalaya, Tripura & Mizoram (Art. 244(2)).",
+      "mechanism": "Governance",
+      "fifthMech": "Governor regulations, Tribes Advisory Council (TAC), PESA & ITDA.",
+      "sixthMech": "Autonomous District & Regional Councils (ADCs).",
+      "gsTitle": "Gram Sabha vs Gram Panchayat",
+      "gs": "Gram Sabha",
+      "gp": "Gram Panchayat",
+      "members": "Members",
+      "gsMembers": "ALL registered voters in the village / habitation.",
+      "gpMembers": "Smaller elected body (Sarpanch & Ward Members).",
+      "role": "Primary Role",
+      "gsRole": "Direct decision forum: plans, MFP, beneficiaries & social audits.",
+      "gpRole": "Executive body implementing approved plans & day-to-day services."
+    },
+    "assistance": {
+      "title": "Citizen Rights-Based Guidance",
+      "subtitle": "Choose a situation to learn which law may be relevant, which authority to approach, documents you may need, and how to reach free legal aid (15100).",
+      "lawLabel": "Potentially Relevant Law",
+      "authorityLabel": "Authorized Institution to Approach",
+      "docsLabel": "Documents You May Need",
+      "aidLabel": "Free Legal Aid",
+      "internalGrievanceLink": "Log local civic issue on SALUGU 360° (internal) →",
+      "issues": {
+        "all": "All Situations",
+        "land_transfer": "1/70 Land Transfer",
+        "forest_claim": "Forest Rights Claim",
+        "gram_sabha": "Gram Sabha / PESA",
+        "atrocity_safety": "Safety / PoA 1989",
+        "public_records": "RTI Records",
+        "wage_employment": "MGNREGA Work",
+        "school_education": "School / RTE",
+        "free_legal_aid": "Free Legal Aid",
+        "land_acquisition": "Land Acquisition"
+      }
+    },
+    "sources": {
+      "title": "Verified Primary Legal Sources Registry",
+      "subtitle": "Authoritative government portals (.gov.in / .nic.in) linked directly for independent citizen verification.",
+      "colTitle": "Source & Publisher",
+      "colAct": "Act / Citation",
+      "colJurisdiction": "Jurisdiction",
+      "colStatus": "Status",
+      "colLink": "Official Portal",
+      "verifiedPrimary": "Verified Primary Portal",
+      "openOfficial": "Open Official Portal"
+    },
+    "detail": {
+      "jurisdiction": "Jurisdiction",
+      "commencement": "Commencement",
+      "amendments": "Amendment Status",
+      "explanation": "Simple Explanation",
+      "practicalExample": "Practical Awareness Example",
+      "timeline": "Historical Timeline",
+      "applicability": "Applicability",
+      "limitations": "Limitations & Exceptions",
+      "authority": "Who to Approach",
+      "documentsLabel": "Documents You May Need",
+      "freeAidNote": "Need free legal guidance or a panel advocate? Call the NALSA / APSLSA toll-free helpline.",
+      "caseStudies": "Educational Case Studies",
+      "illustrativeBadge": "Illustrative Educational Example",
+      "faqs": "Frequently Asked Questions",
+      "sources": "Official Primary Sources",
+      "related": "Related Guides"
+    }
+  },
+  "governance": {
+    "title": "Gram Sabha & Panchayat Governance Digital Centre",
+    "subtitle": "Transparent meeting calendar, resolution archive, non-binding citizen proposals, GPDP priorities, social audit awareness, and governance hierarchy.",
+    "nonBindingNotice": "Important Distinction: Online suggestions, proposals, or informal community feedback on SALUGU 360° are NOT legally valid Gram Sabha decisions or official resolutions under PESA or the AP Panchayat Raj Act.",
+    "learnPesa": "Learn PESA Powers",
+    "tabs": {
+      "meetings": "Meetings & Archive",
+      "resolutions": "Resolutions",
+      "participate": "Citizen Participation",
+      "gpdp": "GPDP & Social Audit",
+      "directory": "Governance Directory"
+    },
+    "meetings": {
+      "heading": "Gram Sabha Schedule & Public Archive",
+      "yearFilter": "Filter by financial year",
+      "allYears": "All Financial Years",
+      "emptyTitle": "No Official Meetings Published Yet",
+      "emptyDesc": "We never fabricate attendance, notices, or minutes. Verified Gram Sabha meeting notices and approved public minutes will appear here once formally authorized."
+    },
+    "resolutions": {
+      "heading": "Approved Public Resolutions",
+      "emptyDesc": "No officially approved Gram Sabha resolutions have been published yet."
+    },
+    "participate": {
+      "formTitle": "Submit an Informal Suggestion / Proposal",
+      "categoryLabel": "Development Area",
+      "allVillage": "Whole Village / General",
+      "titleLabel": "Short Suggestion Title",
+      "descLabel": "Details & Community Benefit",
+      "consentText": "I understand this is an informal suggestion (NOT a legally binding Gram Sabha vote) and will be reviewed publicly without personal contact details.",
+      "submitBtn": "Submit Suggestion",
+      "receiptTitle": "Suggestion Recorded — Tracking Code",
+      "receiptNote": "Your informal suggestion is pending moderation review before public listing.",
+      "trackHeading": "Track Suggestion Code",
+      "approvedHeading": "Approved Public Suggestions",
+      "emptyApproved": "No approved community suggestions are listed yet."
+    },
+    "validation": {
+      "title": "Enter at least 5 characters.",
+      "desc": "Describe your suggestion in at least 10 characters.",
+      "code": "Enter a valid proposal code (e.g. PRP-2026-123456)."
+    },
+    "errors": {
+      "submitFailed": "Could not record suggestion. Please review your details.",
+      "trackFailed": "No suggestion found for that tracking code."
+    },
+    "categories": {
+      "water": "Drinking Water",
+      "roads": "Roads & Connectivity",
+      "sanitation": "Sanitation",
+      "education": "Education",
+      "health": "Healthcare",
+      "agriculture_livelihoods": "Agriculture & Livelihoods",
+      "women_child": "Women & Child",
+      "tribal_welfare": "Tribal Welfare",
+      "youth_employment": "Youth & Skills",
+      "environment": "Environment & Forests",
+      "governance": "Transparency & Governance",
+      "other": "Culture / Other"
+    },
+    "gpdp": {
+      "heading": "Gram Panchayat Development Plan (GPDP) Priorities",
+      "subtitle": "Core thematic areas for participatory village planning. Approved budgets & sanctioned funds will appear only once officially verified.",
+      "budgetPending": "Budget: Pending Verification"
+    },
+    "socialAudit": {
+      "heading": "Social Audit & Public Accountability Process",
+      "stepLabel": "Step",
+      "rtiLink": "Read RTI Act 2005 Guide",
+      "mgnregaLink": "Read MGNREGA Social Audit Guide"
+    },
+    "directory": {
+      "heading": "9-Tier Panchayat, Mandal, District & ITDA Hierarchy",
+      "subtitle": "Roles, jurisdictions, and grievance escalation routes. Personal names and local phone numbers remain marked Pending Verification until confirmed.",
+      "escalation": "Escalation Route"
+    }
+  },
+  "schemes": {
+    "title": "Government Schemes & Citizen Services Directory",
+    "subtitle": "Explore 18 categories of tribal & public welfare schemes, stateless advisory eligibility guidance, and 15 verified official citizen service portals.",
+    "disclaimer": "Independent information directory — SALUGU 360° is NOT an official government application portal, does not issue certificates, and does not guarantee approvals. Always verify amounts, deadlines & eligibility on official .gov.in / .nic.in portals.",
+    "searchPlaceholder": "Search schemes, scholarships, PM-JANMAN, pensions…",
+    "searchBtn": "Search",
+    "statusFilterLabel": "Filter by operational status",
+    "allCategories": "All 18 Categories",
+    "emptyResults": "No published schemes match your search or filters.",
+    "viewDetails": "View Details",
+    "notFound": "Scheme not found.",
+    "backToDirectory": "Back to Schemes Directory",
+    "tabs": {
+      "directory": "Schemes Directory",
+      "eligibility": "Eligibility Guide",
+      "services": "Citizen Services"
+    },
+    "operational": {
+      "all": "All Statuses",
+      "active": "Active",
+      "unknown": "Verify Window",
+      "closed": "Closed",
+      "expired": "Expired",
+      "inactive": "Inactive",
+      "unverified": "Unverified"
+    },
+    "categories": {
+      "tribal_welfare": "Tribal Welfare",
+      "education": "Education",
+      "scholarships": "Scholarships",
+      "employment": "Employment",
+      "skill_development": "Skill Development",
+      "entrepreneurship": "Entrepreneurship",
+      "agriculture": "Agriculture",
+      "housing": "Housing",
+      "drinking_water": "Drinking Water",
+      "sanitation": "Sanitation",
+      "healthcare": "Healthcare",
+      "nutrition": "Nutrition",
+      "women_child_welfare": "Women & Child",
+      "senior_citizens": "Senior Citizens",
+      "persons_with_disabilities": "Disability Welfare",
+      "rural_development": "Coffee & Horticulture",
+      "social_security": "Food Security / Ration",
+      "forest_livelihoods": "Forest & MFP"
+    },
+    "eligibility": {
+      "heading": "Advisory Eligibility Assistant (Zero PII Stored)",
+      "privacyNote": "Select minimal general options below. We NEVER ask for Aadhaar, bank accounts, caste certificate numbers, or income figures — and nothing you select is saved.",
+      "findBtn": "Show Potentially Relevant Schemes",
+      "advisoryBanner": "Advisory results only — final eligibility & approvals rest solely with official government authorities. Matched schemes",
+      "tags": {
+        "st": "Scheduled Tribe (ST)",
+        "student": "Student",
+        "farmer": "Farmer",
+        "woman": "Woman",
+        "youth": "Youth",
+        "senior": "Senior Citizen",
+        "disability": "Person with Disability",
+        "forest_dweller": "Forest Dweller / MFP",
+        "artisan": "Artisan / Self-Employed",
+        "household": "Rural Household",
+        "child": "Child / Parent"
+      }
+    },
+    "services": {
+      "searchPlaceholder": "Search certificates, ration, MeeSeva, land records, RTI…",
+      "openPortal": "Open Official Portal",
+      "categories": {
+        "certificates": "Certificates (MeeSeva)",
+        "ration_food": "Ration & Food",
+        "pensions": "Pensions",
+        "land_records": "Land Records",
+        "forest_rights": "Forest Rights",
+        "scholarships": "Scholarships",
+        "employment": "Employment & Skills",
+        "grievance_redressal": "Official Grievance",
+        "rti": "RTI Online",
+        "legal_aid": "Free Legal Aid",
+        "disability_id": "Disability UDID"
+      }
+    },
+    "detail": {
+      "objective": "Objective",
+      "beneficiaries": "Target Beneficiaries",
+      "geography": "Geographic Applicability",
+      "eligibility": "Eligibility Criteria",
+      "benefits": "Benefits Summary",
+      "docs": "Required Documents Checklist",
+      "process": "How to Apply",
+      "sources": "Official Source References"
+    }
+  },
+  "development": {
+    "title": "Development & Financial Transparency",
+    "subtitle": "Public development works across 18 categories, exact integer-paise financial tracking (null ≠ ₹0), and official audit awareness.",
+    "integrityNotice": "Financial Integrity Rule: Unknown or unverified amounts are displayed as Pending Verification — NEVER converted to ₹0. Project totals are strictly separated into sanctioned, allocated, released, committed, and actual expenditure.",
+    "fyFilterLabel": "Filter by Indian financial year (April–March)",
+    "allYears": "All Financial Years",
+    "categoryFilterLabel": "Filter by project category",
+    "allCategories": "All 18 Categories",
+    "searchPlaceholder": "Search works, reference code, department…",
+    "searchBtn": "Search",
+    "emptyTitle": "No Verified Development Works Published Yet",
+    "emptyDesc": "We never seed fictional budgets, fake expenditure numbers, or synthetic work photographs. Verified projects will appear here once sanctioned records are independently approved.",
+    "reportWorkIssue": "Report Work Concern (Internal)",
+    "rtiGuideLink": "Read RTI Act 2005 Guide",
+    "viewProject": "View Project Details",
+    "notFound": "Development project not found.",
+    "backToDirectory": "Back to Development Directory",
+    "chartHeading": "Category-Wise Sanctioned vs Expenditure (₹)",
+    "verifiedVsPending": "Verified / Pending Projects",
+    "emptyChart": "Chart will populate automatically once verified development projects with official rupee figures are published.",
+    "financialBreakdown": "Separated Financial Stage Breakdown (Exact Paise)",
+    "tabs": {
+      "projects": "Projects Directory",
+      "dashboard": "Financial Dashboard",
+      "funding": "Funding & Audit Guide"
+    },
+    "metrics": {
+      "proposed": "Proposed Amount",
+      "sanctioned": "Sanctioned Amount",
+      "allocated": "Allocated Amount",
+      "released": "Released Amount",
+      "committed": "Committed Amount",
+      "expenditure": "Actual Expenditure",
+      "refund": "Refunds / Adjustments",
+      "reconciledBalance": "Reconciled Balance"
+    },
+    "categories": {
+      "roads_transport": "Roads & Transport",
+      "drinking_water": "Drinking Water",
+      "sanitation_drainage": "Sanitation & Drainage",
+      "education_infra": "Education Infra",
+      "healthcare_infra": "Healthcare Infra",
+      "electricity_solar": "Electricity & Solar",
+      "street_lighting": "Street Lighting",
+      "housing": "Housing",
+      "agriculture_irrigation": "Agriculture & Irrigation",
+      "forest_environment": "Forest & Environment",
+      "mgnrega_works": "MGNREGA Works",
+      "tribal_community_infra": "Tribal Community Infra",
+      "anganwadi_infra": "Anganwadi Infra",
+      "digital_connectivity": "Digital Connectivity",
+      "youth_sports_infra": "Youth & Sports Infra",
+      "disaster_resilience": "Disaster Resilience",
+      "livelihood_dev": "Livelihood Development",
+      "other": "Other Works"
+    },
+    "funding": {
+      "heading": "Panchayat Funding Sources & Official Audit Portals",
+      "subtitle": "Educational guide to funding channels. Receipt of any specific grant by Salugu GP remains Pending Verification until supported by official records."
+    }
+  },
+  "community": {
+    "footerLink": "Community Hubs",
+    "hubNavLabel": "Community development hubs",
+    "directoryLink": "Local Directory",
+    "searchPlaceholder": "Search guides, portals, roadmaps…",
+    "searchBtn": "Search",
+    "loadError": "Could not load community resources. Check backend connectivity.",
+    "emptyResults": "No published resources match your search.",
+    "relatedScheme": "Related Scheme",
+    "openOfficial": "Open Official Portal",
+    "safety": {
+      "default": "Educational awareness only — verify current rules, fees, and dates directly on official .gov.in / .nic.in portals.",
+      "health": "Medical Safety Notice: Educational public health information ONLY — NOT diagnosis, prescription, or treatment advice. Consult qualified government doctors/PHC. Emergency: call 108 (Ambulance) or 104 (Health Helpline). Never share personal medical or genetic records online.",
+      "agriculture": "Agricultural Notice: General awareness only. Verify crop-specific advisories with Coffee Board / ICAR / Horticulture Officers. No live prices or pesticide doses are published here.",
+      "women_empowerment": "Privacy & Safety Notice: NEVER post private incident details on public forms. In immediate danger call Women Helpline 181 or Emergency 112.",
+      "child_welfare": "Child Safety Notice: NEVER upload identifiable child names or photos on public forms. Call Childline 1098 or Emergency 112 for urgent protection."
+    },
+    "domains": {
+      "education": {
+        "short": "Education",
+        "title": "Education Resource Centre",
+        "subtitle": "Tribal residential schools, Ashram schools, EMRS, scholarships (Jnanabhumi / NSP), digital literacy & open learning."
+      },
+      "youth": {
+        "short": "Youth & Exams",
+        "title": "Tribal Youth & Competitive Examination Centre",
+        "subtitle": "Official UPSC, APPSC, SSC portals plus beginner roadmaps for Python, JavaScript, MERN Stack & AI skills."
+      },
+      "agriculture": {
+        "short": "Agriculture",
+        "title": "Tribal Agriculture & Livelihood Centre",
+        "subtitle": "ASR coffee, black pepper, millets, turmeric, organic & natural farming, MFP, honey & bamboo awareness."
+      },
+      "livelihoods": {
+        "short": "Economy",
+        "title": "Tribal Economy & Entrepreneurship",
+        "subtitle": "Value addition, SHG enterprises, handicrafts, Udyam MSME registration & financial literacy."
+      },
+      "health": {
+        "short": "Health",
+        "title": "Preventive Healthcare & Tribal Health Awareness",
+        "subtitle": "Sickle Cell Trait vs Disease awareness, malaria/dengue/TB prevention, maternal & child wellness (104 / 108)."
+      },
+      "women_empowerment": {
+        "short": "Women",
+        "title": "Women Empowerment Centre",
+        "subtitle": "SHGs, education, legal rights, maternal wellness, Gram Sabha leadership & Women Helpline 181."
+      },
+      "child_welfare": {
+        "short": "Child Welfare",
+        "title": "Child Welfare & Social Empowerment",
+        "subtitle": "Anganwadi care, RTE education, Childline 1098 protection, disability inclusion & senior equality."
+      }
+    },
+    "institutions": {
+      "title": "Community Resource Directory",
+      "subtitle": "Verified local schools, PHCs, Anganwadis, skill centres, and ITDA offices (strictly pending official records).",
+      "emptyTitle": "No Verified Local Institutions Published Yet",
+      "emptyDesc": "We never fabricate local school names, PHC doctors, ambulance numbers, or office contacts. Verified Salugu records will appear once formally confirmed.",
+      "exploreHubs": "Explore Knowledge Hubs"
+    }
+  },
+  "modulePage": {
+    "plannedTag": "Planned Module — Phase",
+    "backHome": "Back to Home",
+    "desc": "This route is reserved inside the SALUGU 360° architecture. Full functionality, verified data, and automated tests will be implemented in its scheduled phase."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "desc": "The page you requested does not exist in SALUGU 360° yet.",
+    "back": "Return Home"
+  },
+  "footer": {
+    "disclaimer": "SALUGU 360° is an independent digital governance initiative. It does not issue official government certificates or replace statutory Gram Sabha decisions.",
+    "dataSources": "Data Sources & Verification",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "accessibility": "Accessibility",
+    "disclaimerLink": "Disclaimer",
+    "copyright": "Built with community respect for Salugu Gram Panchayat."
+  },
+  "common": {
+    "readMore": "Read more",
+    "errorLoading": "Could not load records right now. Please try again."
+  },
+  "anthem": {
+    "badge": "Official Mana Salugu Anthem",
+    "play": "Play anthem",
+    "pause": "Pause anthem",
+    "openPlayer": "Preview Anthem Player",
+    "lyrics": "Lyrics & Credits",
+    "collapse": "Collapse lyrics",
+    "close": "Close player",
+    "seek": "Seek audio position",
+    "volume": "Volume",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "repeat": "Toggle repeat",
+    "awaitingTitle": "Official Audio Pending Owner Upload",
+    "awaitingShort": "Awaiting authorized Telugu song, lyrics & artwork"
+  },
+  "heritage": {
+    "nav": {
+      "label": "Culture, Heritage & GIS Navigation",
+      "museum": "Heritage Museum",
+      "festivals": "Festivals",
+      "tourism": "Responsible Tourism",
+      "gallery": "Media Gallery",
+      "map": "GIS Map"
+    },
+    "museum": {
+      "title": "Digital Tribal Heritage Museum",
+      "subtitle": "Culturally respectful regional heritage awareness, oral history safeguards, and community preservation — clearly separating general ASR context from verified Salugu records."
+    },
+    "scopeNotice": {
+      "title": "Honest Scope & Cultural Consent Policy",
+      "body": "General Alluri Sitharama Raju (ASR) district information is never presented as Salugu-specific heritage without verified local evidence. Sacred or restricted traditions are never published without informed community consent."
+    },
+    "searchPlaceholder": "Search heritage, crafts, tourism or oral history policy...",
+    "filters": {
+      "all": "All",
+      "heritage": "Heritage",
+      "culture": "Culture",
+      "oralHistory": "Oral History",
+      "tourism": "Tourism"
+    },
+    "empty": "No matching public heritage records found yet.",
+    "consentLabel": "Consent",
+    "consent": {
+      "not_applicable": "Not Applicable",
+      "pending": "Pending Community Consent",
+      "obtained": "Consent Obtained",
+      "restricted": "Restricted",
+      "withdrawn": "Withdrawn"
+    },
+    "oralHistory": {
+      "title": "Digital Oral History Archive — Consent First",
+      "body": "Voluntarily shared elder interviews, village memories, and traditional knowledge recordings are never auto-published. Every recording requires informed attribution, guardian consent for minors, and an instant withdrawal path."
+    },
+    "notFound": "Heritage record not found or withdrawn.",
+    "backToMuseum": "Back to Heritage Museum",
+    "detail": {
+      "scope": "Geographic / Cultural Scope",
+      "sourceVerification": "Source Verification",
+      "etiquette": "Cultural Etiquette & Respect",
+      "sources": "Official Source References"
+    }
+  },
+  "festivals": {
+    "title": "Culture, Folk Arts & Festivals Centre",
+    "subtitle": "Awareness of Dhimsa dance, acoustic instruments, and regional traditions across the Eastern Ghats highlands.",
+    "upcomingTitle": "Verified Upcoming Cultural Events",
+    "emptyTitle": "No verified upcoming Salugu cultural events listed yet",
+    "emptyBody": "We never invent upcoming festival dates, organizers, or schedules. Verified community events with authorization will appear here.",
+    "awarenessTitle": "Regional Folk Arts & Cultural Context",
+    "sacredGuardTitle": "Sacred & Private Ceremonies Protected",
+    "sacredGuardBody": "Restricted ceremonies and private community practices are never published without explicit authorization from elders and organizers."
+  },
+  "tourism": {
+    "title": "Responsible Tourism & Environmental Awareness",
+    "subtitle": "Respectful visitor etiquette, Eastern Ghats forest conservation, and supporting local artisans across the ASR region.",
+    "disclaimerTitle": "Official Information & No Bookings Notice",
+    "disclaimerBody": "Distinguishes broader ASR district attractions from Salugu GP. No unverified routes, entry fees, timings, stays, or bookings are published here.",
+    "officialPortal": "Visit AP Tourism Official Portal",
+    "principles": {
+      "consent": {
+        "title": "Ask Before Photographing",
+        "body": "Always obtain verbal consent before photographing residents, elders, children, or homes."
+      },
+      "waste": {
+        "title": "Zero Single-Use Plastic",
+        "body": "Carry all waste back out of hill villages, streams, and coffee plantations."
+      },
+      "forest": {
+        "title": "Protect Sacred & Forest Zones",
+        "body": "Do not enter protected wildlife zones or sacred groves without authorized permission."
+      },
+      "livelihoods": {
+        "title": "Fair Local Support",
+        "body": "Support tribal artisans, SHGs, and growers directly with fair recognition and pricing."
+      }
+    }
+  },
+  "gallery": {
+    "title": "Digital Photo, Video & Media Gallery",
+    "subtitle": "Licensed, attributed, and consent-cleared visual collections — zero stock or AI images misrepresented as genuine Salugu photographs.",
+    "securityBadge": "Protected Media Moderation Pipeline",
+    "storageStatus": "Storage Provider",
+    "backToAlbums": "Back to Albums",
+    "emptyTitle": "No verified Salugu documentary albums published yet",
+    "emptyBody": "Genuine Salugu village photographs and videos will be added only with proper licensing, photographer attribution, stripped GPS EXIF metadata, and community consent.",
+    "closeLightbox": "Close image preview"
+  },
+  "map": {
+    "title": "Interactive GIS & Regional Map Explorer",
+    "subtitle": "Built with React Leaflet & OpenStreetMap (WGS84). Strictly zero invented coordinates, boundaries, or private household locations.",
+    "disclaimerTitle": "KI-01 Pending — Regional Reference View Only",
+    "disclaimerBody": "Official Salugu Gram Panchayat boundaries, verified ward count (18 unconfirmed), and local coordinates are pending LGD/government GIS verification. This map intentionally shows a neutral ASR district regional view with zero fictional Salugu markers.",
+    "searchPlaceholder": "Search verified public locations...",
+    "categoryFilter": "Filter map layer category",
+    "allLayers": "All Public Layers",
+    "layers": "Layers",
+    "boundaries": "Boundaries",
+    "points": "Public Points",
+    "fullScreen": "Full Screen",
+    "exitFull": "Exit Full Screen",
+    "regionalLabel": "ASR Regional Reference Map (Not Verified Salugu Boundaries)",
+    "tileError": "Map tiles could not load (offline/rate-limited). Accessible list below remains active.",
+    "listTitle": "Accessible Public Features List",
+    "verifiedCount": "Verified Salugu Features",
+    "emptyList": "0 verified Salugu public coordinates or boundaries are published yet. Private residences, vulnerable households, and sacred sites are permanently excluded from public mapping.",
+    "attributionNote": "Map tiles © OpenStreetMap contributors (ODbL). Tile usage follows the OpenStreetMap Foundation Tile Usage Policy."
+  },
+  "launch": {
+    "ariaLabel": "Welcome to SALUGU 360°",
+    "skip": "Skip Intro",
+    "badge": "Eastern Ghats · Alluri Sitharama Raju District",
+    "tagline": "Every Home. Every Voice. Every Dream.",
+    "subtitle": "An independent, bilingual digital governance and cultural preservation ecosystem for Salugu Gram Panchayat.",
+    "enter": "Enter SALUGU 360°",
+    "anthemBtn": "Mana Salugu Anthem",
+    "note": "Independent initiative — not an official government website unless formally authorized. Audio never autoplays."
+  },
+  "admin": {
+    "title": "Unified Administration Console",
+    "subtitle": "Centralized Maker-Checker verification, moderation, read-only audit logs, anthem governance & launch controls.",
+    "openConsole": "Open Admin Console",
+    "rbacBanner": "Authorized Server-Side Role",
+    "noPermission": "Your current role does not have permission to view this dashboard section.",
+    "errorGeneric": "Unable to complete action. Check permissions and try again.",
+    "pendingLabel": "Pending Verification",
+    "recentActivity": "Recent Audit Activity",
+    "emptyActivity": "No audit events recorded yet.",
+    "verifyEmpty": "No pending verification records in this filter.",
+    "auditFilterPlaceholder": "Filter by action (e.g. anthem.updated)...",
+    "exportCsv": "Export Safe CSV",
+    "tabs": {
+      "overview": "Overview",
+      "verify": "Verification Centre",
+      "moderation": "Moderation",
+      "audit": "Audit Logs",
+      "anthem": "Anthem & Launch",
+      "users": "Wards & Queues"
+    },
+    "cards": {
+      "pendingVerify": "Pending Verification Total",
+      "grievancesOpen": "Open Grievances",
+      "legalGuides": "Legal Awareness Guides",
+      "schemes": "Government Schemes",
+      "community": "Community Guides",
+      "heritage": "Heritage Articles",
+      "gisFeatures": "GIS Features",
+      "reconciledFinance": "Reconciled Expenditure"
+    },
+    "anthem": {
+      "title": "Official Mana Salugu Anthem",
+      "desc": "Audio never autoplays. Publish only once owner-provided rights-cleared Telugu audio, lyrics, and artwork are configured.",
+      "keepDraft": "Confirm Draft Placeholder",
+      "saved": "Anthem configuration saved (autoplay remains disabled).",
+      "launchTitle": "Grand Launch Welcome Screen",
+      "launchDesc": "Optional, skippable, reduced-motion-safe Eastern Ghats welcome overlay shown once per session.",
+      "enableIntro": "Show Welcome Experience",
+      "introSaved": "Grand Launch welcome setting updated."
+    },
+    "links": {
+      "wardDashboard": "Ward Representative Dashboard",
+      "wardDashboardDesc": "Manage assigned ward profiles and ward-scoped summaries.",
+      "grievances": "Grievance Management Queue",
+      "grievancesDesc": "Track, assign, and respond to citizen grievances securely."
+    }
+  },
+  "search": {
+    "title": "Unified Bilingual Search",
+    "subtitle": "Search verified & pending-verification public records in English or Telugu — never exposes private grievances or restricted heritage.",
+    "placeholder": "Search schemes, 1/70 land rights, PESA, coffee, health, Telugu Unicode...",
+    "button": "Search",
+    "suggestions": "Try",
+    "searching": "Searching eligible public records...",
+    "resultsCount": "{{count}} results for \"{{q}}\"",
+    "empty": "No matching eligible public records found. Try different keywords or English/Telugu terms.",
+    "officialSource": "Official Source",
+    "privacyNote": "Privacy guarantee: Private grievances, user accounts, unpublished drafts, sacred/restricted cultural items, and withdrawn media are permanently excluded from public search.",
+    "categories": {
+      "legal": "Legal Rights",
+      "schemes": "Schemes",
+      "services": "Citizen Services",
+      "community": "Community",
+      "heritage": "Heritage",
+      "development": "Development",
+      "governance": "Gram Sabha",
+      "gis": "GIS Map",
+      "announcements": "Announcements"
+    }
+  },
+  "notifications": {
+    "title": "Notification Centre",
+    "subtitle": "Your private, owner-scoped in-app updates — zero sensitive grievance details exposed in previews.",
+    "inboxTitle": "In-App Inbox",
+    "markAllRead": "Mark all read",
+    "markRead": "Mark read",
+    "empty": "No notifications yet. You are completely caught up.",
+    "channelsTitle": "Delivery Channel Status (Honest Reporting)",
+    "active": "Active (Working)",
+    "notConfigured": "Not configured"
+  },
+  "ai": {
+    "title": "SALUGU AI SAHAYAKUDU",
+    "subtitle": "Your Village Knowledge Companion — మన గ్రామ సమాచార సహాయకుడు. Strictly grounded in eligible SALUGU 360° public records.",
+    "launcherLabel": "Open SALUGU AI SAHAYAKUDU Assistant",
+    "launcherShort": "AI Sahayakudu",
+    "kbOnlyBadge": "KB Retrieval Mode (External AI Off)",
+    "disclaimerTitle": "Read-Only Informational Assistant",
+    "disclaimerBody": "Not a government officer, lawyer, or doctor. Never shares private data, never executes admin actions, and abstains honestly when evidence is unavailable.",
+    "tryAsking": "Suggested questions",
+    "emptyTitle": "Ask anything about public Salugu 360° information",
+    "emptyBody": "Try English or Telugu questions on PESA, 1/70 land protection, scholarships, sickle cell awareness, coffee cultivation, or responsible tourism.",
+    "piiRedacted": "Sensitive personal data detected and redacted automatically. Never share Aadhaar, bank details, or phone numbers here.",
+    "citationsLabel": "Grounded Public Source Citations",
+    "thinking": "Searching eligible public knowledge base...",
+    "inputPlaceholder": "Ask in English or Telugu (max 400 chars)...",
+    "send": "Ask",
+    "clearChat": "Clear"
+  }
+}

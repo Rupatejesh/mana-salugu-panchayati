@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Placeholder base URL — replace https://salugu360.example before approved public launch -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://salugu360.example/</loc></url>
+  <url><loc>https://salugu360.example/about</loc></url>
+  <url><loc>https://salugu360.example/profile</loc></url>
+  <url><loc>https://salugu360.example/demographics</loc></url>
+  <url><loc>https://salugu360.example/wards</loc></url>
+  <url><loc>https://salugu360.example/rights</loc></url>
+  <url><loc>https://salugu360.example/gram-sabha</loc></url>
+  <url><loc>https://salugu360.example/schemes</loc></url>
+  <url><loc>https://salugu360.example/development</loc></url>
+  <url><loc>https://salugu360.example/transparency</loc></url>
+  <url><loc>https://salugu360.example/education</loc></url>
+  <url><loc>https://salugu360.example/youth</loc></url>
+  <url><loc>https://salugu360.example/agriculture</loc></url>
+  <url><loc>https://salugu360.example/livelihoods</loc></url>
+  <url><loc>https://salugu360.example/health</loc></url>
+  <url><loc>https://salugu360.example/women-empowerment</loc></url>
+  <url><loc>https://salugu360.example/child-welfare</loc></url>
+  <url><loc>https://salugu360.example/heritage</loc></url>
+  <url><loc>https://salugu360.example/festivals</loc></url>
+  <url><loc>https://salugu360.example/tourism</loc></url>
+  <url><loc>https://salugu360.example/gallery</loc></url>
+  <url><loc>https://salugu360.example/map</loc></url>
+  <url><loc>https://salugu360.example/search</loc></url>
+  <url><loc>https://salugu360.example/ai-assistant</loc></url>
+  <url><loc>https://salugu360.example/emergency</loc></url>
+  <url><loc>https://salugu360.example/data-sources</loc></url>
+  <url><loc>https://salugu360.example/privacy</loc></url>
+  <url><loc>https://salugu360.example/terms</loc></url>
+  <url><loc>https://salugu360.example/accessibility</loc></url>
+  <url><loc>https://salugu360.example/disclaimer</loc></url>
+</urlset>

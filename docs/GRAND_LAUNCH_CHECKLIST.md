@@ -1,0 +1,32 @@
+# Grand Launch Checklist — SALUGU 360° (`v1.0.0-rc.1`)
+
+- [x] Phases 0–22 built, linted, and tested (`17/17` backend suites · `85/85` tests, `1/1` client locale parity, **`18/18`** unified live-Atlas Playwright E2E, `74` Prettier files cleaned, `SECRET_HITS=0`!)
+- [x] Hybrid Bilingual NLP & Voice Assistant (`SALUGU AI SAHAYAKUDU` — TE/EN/mixed/Romanized TE, allowlisted safe voice nav, Web Speech API STT + honest Telugu TTS fallback, Gemini `gemini-3.8-flash` disabled default)
+- [x] `ConnectPage` Desktop CLS fixed (`0.439 → 0.091`, Perf `79 → 96`); `/ai-assistant` Lighthouse **`99/100/96/100`** Mobile & Desktop
+- [x] 2-session loopback Chrome WebRTC audio track check passed (`connected` / `live`)
+- [x] All Phase 22 docs written & local Git checkpoint prepared (remote push awaits owner private repo creation)
+- [x] Docker-free Windows startup guide & Vercel/Render free-tier evaluation completed (`DOCKER_FREE_STARTUP_GUIDE.md`; `KI-13` documented as optional)
+- [x] Original circular **Salugu 360°** logo identity created (`5` SVGs + `5` transparent PNGs + `favicon.svg`)
+- [x] Realistic Eastern Ghats **Grand Launch Welcome** (`~10s`, skippable, reduced-motion & Low Data Mode, honestly labeled artistic AI visualization, zero autoplay)
+- [x] Swarna-Panchayat-inspired **Homepage Governance Hub** refreshed
+- [x] **Salugu Community Media** (`/community-media`, 9 categories, consent/minor safeguards, pre-pub moderation, honest Cloudinary `503`)
+- [x] **Salugu Connect** (`/connect`, JWT Socket.IO + WebRTC, mutual blocks, recording locked `false`, honest STUN-only notice)
+- [x] All 9 Phase 21 docs written & trackers synced
+- [x] Version consistency aligned to `1.0.0-rc.1` (`package.json`, `package-lock.json`, `app.js`, `system.routes.js`, `openapi.js`, `docker-compose.yml`)
+- [x] Production Vite build clean (`0` `>500 kB` warnings, lazy-split chunks including `vendor-map` & `vendor-charts`)
+- [x] `0` production dependency vulnerabilities (`server` & `client`)
+- [x] Live MongoDB Atlas (`salugu360`) verified with strict TLS & restricted `/32` IP (`117.252.52.167/32`; `KI-11` CLOSED)
+- [x] Sickle Cell genotype copy corrected live in Atlas (`HbSS`, `HbSC`, `HbS/beta-thalassemia`)
+- [x] All `10` heritage awareness guides seeded idempotently (`0` duplicates)
+- [x] Explicit production Helmet CSP enabled (`KI-04` hardened; `mediaSrc` allows `'self'` & `https:`)
+- [x] WCAG 2.2 AA (`100/100` Lighthouse A11y, `0` `axe-core` violations across `11/11` views, `0` overflow `320–1920px`)
+- [x] Unified Bilingual Search, Owner-Scoped In-App Notifications & SALUGU AI SAHAYAKUDU (`kb_search_only` default)
+- [x] Optional, skippable, reduced-motion-safe Eastern Ghats Grand Launch Welcome screen implemented
+- [x] Unified `/admin` console & read-only Audit Log CSV export implemented
+- [x] Dockerfiles, `client/nginx.conf`, `docker-compose.yml` (`COMPOSE_EXIT=0`) & SHA-pinned `.github/workflows/ci.yml` prepared
+- [x] Anthem drop-in folders & guides ready (`client/public/audio/`, `client/public/images/`, `ANTHEM_INTEGRATION_GUIDE.md`)
+- [ ] **Owner (Grand Reveal Gate):** Supply authorized Telugu **Mana Salugu Anthem** MP3, cover artwork, Telugu lyrics, English translation, credits & rights confirmation (`KI-12`)
+- [ ] **Owner (Local Runtime Gate):** Start **Docker Desktop** on Windows to run live container builds, healthchecks, Nginx probes, security checks & isolated `--profile test-db` native replica-set + backup/restore dry run (`KI-13`)
+- [ ] **Owner (Local Grand Reveal):** Approve launching the local Grand Reveal **only after** Anthem integration & playback/a11y/perf checks complete
+- [ ] **External:** Resolve `KI-01`, `KI-08`, `KI-09`, `KI-10` with authentic village & specialist sign-offs before claiming official verification
+- [ ] **Owner (Publication Gate):** Approve GitHub push, domain selection (`sitemap.xml`), and public production deployment

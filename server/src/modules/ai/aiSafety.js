@@ -120,40 +120,10 @@ export function sanitizeUnexpectedScriptChars(text, responseLang = 'te') {
  * - Strips markdown formatting & raw URLs so TTS never speaks "star star" or "https colon slash slash".
  * - Expands local village names, legal terms & acronyms into natural Telugu phonetics.
  */
-const TELUGU_PRONUNCIATION_MAP = [
-  [/\bSalugu\b/gi, 'సలుగు'],
-  [/\bPaderu\b/gi, 'పాడేరు'],
-  [/\bChintapalli\b/gi, 'చింతపల్లి'],
-  [/\bAraku\b/gi, 'అరకు'],
-  [/\bAlluri\s+Sitharama\s+Raju\b/gi, 'అల్లూరి సీతారామరాజు'],
-  [/\bGram\s*Sabha\b/gi, 'గ్రామ సభ'],
-  [/\bGram\s*Panchayat\b/gi, 'గ్రామ పంచాయతీ'],
-  [/\bPESA\b/g, 'పెసా'],
-  [/\bFRA\b/g, 'ఎఫ్ ఆర్ ఏ'],
-  [/\bASR\b/g, 'ఏ ఎస్ ఆర్'],
-  [/\bITDA\b/g, 'ఐ టి డి ఏ'],
-  [/\bPHC\b/g, 'పి హెచ్ సి'],
-  [/\bRTI\b/g, 'ఆర్ టి ఐ'],
-  [/\bAI\b/g, 'ఏ ఐ'],
-  [/\b1\/70\b/g, 'ఒకటి బై డెబ్బై'],
-  [/\b1\/1970\b/g, 'ఒకటి బై పందొమ్మిది వందల డెబ్బై'],
-  [/\bSALUGU\s*360°?\b/gi, 'సలుగు 360'],
-];
+import { normalizeTeluguSpeechText } from './teluguSpeechNormalizer.js';
 
 export function normalizeTeluguPronunciation(text) {
-  let out = String(text || '');
-  // Strip URLs & markdown syntax
-  out = out.replace(/https?:\/\/\S+/gi, ' ');
-  out = out.replace(/[*_`#>~]+/g, ' ');
-  out = out.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
-  // Replace bullet dashes/vertical bars with brief natural pauses
-  out = out.replace(/[|·•]/g, ', ');
-  out = out.replace(/\s+-\s+/g, ', ');
-  out = sanitizeUnexpectedScriptChars(out, 'te').sanitized;
-  for (const [rx, replacement] of TELUGU_PRONUNCIATION_MAP) {
-    out = out.replace(rx, replacement);
-  }
-  return out.replace(/\s+/g, ' ').trim();
+  return normalizeTeluguSpeechText(text).normalizedText;
 }
 
 export function buildDomainGuardNotice(query, lang) {

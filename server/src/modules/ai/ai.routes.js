@@ -14,6 +14,11 @@ import { buildConversationalReply, resolveQueryWithContext } from './nlpEngine.j
 import { SAFE_VOICE_COMMANDS } from './voiceCommands.js';
 import { generateGroundedAnswer, getAiProviderStatusAsync } from './aiProvider.js';
 import { getPiperTtsStatus, synthesizeTeluguSpeech } from './ttsProvider.js';
+import {
+  loadPronunciationDictionary,
+  normalizeTeluguSpeechText,
+  savePronunciationDictionary,
+} from './teluguSpeechNormalizer.js';
 
 const router = Router();
 
@@ -46,7 +51,7 @@ const askSchema = z
 
 const ttsLimiter = rateLimit({
   windowMs: 5 * 60 * 1000,
-  max: 25,
+  max: 60,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -60,14 +65,94 @@ const ttsLimiter = rateLimit({
 
 const ttsSynthesizeSchema = z
   .object({
-    text: z.string().trim().min(1).max(600),
+    text: z.string().trim().min(1).max(1200),
     voice: z.enum(['padmavathi', 'venkatesh']).default('padmavathi'),
     speed: z.number().min(0.7).max(1.4).default(1.0),
+    sentenceSilence: z.number().min(0.0).max(1.0).default(0.35),
+    rawMode: z.boolean().default(false),
+  })
+  .strict();
+
+const previewNormSchema = z
+  .object({
+    text: z.string().trim().min(1).max(2000),
+  })
+  .strict();
+
+const dictEntrySchema = z
+  .object({
+    id: z.string().trim().min(1).max(60),
+    category: z.enum([
+      'constitutional',
+      'laws',
+      'schemes',
+      'governance',
+      'development',
+      'places',
+      'acronyms',
+      'difficult_telugu',
+      'custom',
+    ]),
+    pattern: z.string().trim().min(1).max(100),
+    replacement: z.string().trim().max(160),
+    caseSensitive: z.boolean().default(false),
+    wholeWord: z.boolean().default(false),
+    note: z.string().trim().max(160).optional(),
+  })
+  .strict();
+
+const dictUpdateSchema = z
+  .object({
+    entries: z.array(dictEntrySchema).min(1).max(500),
   })
   .strict();
 
 router.get('/tts/status', (_req, res) => {
   res.json({ success: true, data: getPiperTtsStatus() });
+});
+
+router.get('/tts/dictionary', (_req, res) => {
+  const dict = loadPronunciationDictionary();
+  const categories = [...new Set(dict.entries.map((e) => e.category))];
+  res.json({
+    success: true,
+    data: {
+      version: dict.version,
+      editable: process.env.NODE_ENV !== 'production',
+      totalEntries: dict.entries.length,
+      categories,
+      entries: dict.entries,
+    },
+  });
+});
+
+router.put('/tts/dictionary', validate({ body: dictUpdateSchema }), (req, res, next) => {
+  try {
+    const saved = savePronunciationDictionary({
+      ...loadPronunciationDictionary(),
+      entries: req.validated.body.entries,
+    });
+    res.json({
+      success: true,
+      data: {
+        totalEntries: saved.entries.length,
+        entries: saved.entries,
+      },
+    });
+  } catch (err) {
+    if (err?.status === 403) {
+      return res.status(403).json({
+        success: false,
+        error: { code: err.code || 'FORBIDDEN', message: err.message },
+      });
+    }
+    next(err);
+  }
+});
+
+router.post('/tts/preview-normalization', validate({ body: previewNormSchema }), (req, res) => {
+  const result = normalizeTeluguSpeechText(req.validated.body.text);
+  res.json({ success: true, data: result });
 });
 
 router.post(
@@ -76,8 +161,14 @@ router.post(
   validate({ body: ttsSynthesizeSchema }),
   async (req, res, next) => {
     try {
-      const { text, voice, speed } = req.validated.body;
-      const result = await synthesizeTeluguSpeech({ text, voice, speed });
+      const { text, voice, speed, sentenceSilence, rawMode } = req.validated.body;
+      const result = await synthesizeTeluguSpeech({
+        text,
+        voice,
+        speed,
+        sentenceSilence,
+        rawMode,
+      });
       res.setHeader('Content-Type', 'audio/wav');
       res.setHeader('Cache-Control', 'no-store');
       res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -86,6 +177,9 @@ router.post(
       res.setHeader('X-TTS-Sample-Rate', String(result.sampleRate));
       res.setHeader('X-TTS-Latency-Ms', String(result.latencyMs));
       res.setHeader('X-TTS-Consumes-Gemini-Quota', 'false');
+      res.setHeader('X-TTS-Raw-Mode', String(result.rawMode));
+      res.setHeader('X-TTS-Rules-Applied', String(result.rulesApplied));
+      res.setHeader('X-TTS-Sentence-Silence', String(result.sentenceSilence));
       return res.status(200).send(result.buffer);
     } catch (err) {
       if (err?.status === 503 || err?.code === 'PIPER_UNAVAILABLE') {

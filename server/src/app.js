@@ -95,6 +95,9 @@ export function createApp() {
         'X-TTS-Sample-Rate',
         'X-TTS-Latency-Ms',
         'X-TTS-Consumes-Gemini-Quota',
+        'X-TTS-Raw-Mode',
+        'X-TTS-Rules-Applied',
+        'X-TTS-Sentence-Silence',
       ],
     })
   );

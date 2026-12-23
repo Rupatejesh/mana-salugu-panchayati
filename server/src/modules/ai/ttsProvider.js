@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { normalizeTeluguPronunciation } from './aiSafety.js';
+import { normalizeTeluguSpeechText } from './teluguSpeechNormalizer.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Isolated local TTS runtime (strictly Git-ignored; optional at runtime).
@@ -95,12 +95,15 @@ export function getPiperTtsStatus() {
     offline: true,
     voices: availableVoices,
     limits: {
-      maxChars: 600,
+      maxChars: 1200,
       maxConcurrent: MAX_CONCURRENT,
       activeJobs,
       timeoutMs: SYNTH_TIMEOUT_MS,
       speedMin: 0.7,
       speedMax: 1.4,
+      sentenceSilenceMin: 0.0,
+      sentenceSilenceMax: 1.0,
+      defaultSentenceSilence: 0.35,
     },
     deploymentNote:
       'Local Piper runtime is optional and NOT bundled in Git. Hosted Vercel/Render deployments require either a dedicated TTS container/worker or browser/Bhashini fallback.',
@@ -115,7 +118,13 @@ export function getPiperTtsStatus() {
  * - bounded concurrency, timeout & output size
  * - temp output file ALWAYS cleaned up in finally block
  */
-export async function synthesizeTeluguSpeech({ text, voice = 'padmavathi', speed = 1.0 }) {
+export async function synthesizeTeluguSpeech({
+  text,
+  voice = 'padmavathi',
+  speed = 1.0,
+  sentenceSilence = 0.35,
+  rawMode = false,
+}) {
   const meta = PIPER_VOICES[voice];
   if (!meta) {
     const err = new Error('INVALID_VOICE');
@@ -138,17 +147,22 @@ export async function synthesizeTeluguSpeech({ text, voice = 'padmavathi', speed
     throw err;
   }
 
-  const normalized = normalizeTeluguPronunciation(text);
-  if (!normalized) {
+  const originalText = String(text || '').trim();
+  const norm = rawMode
+    ? { originalText, normalizedText: originalText, changes: [], stats: { rulesApplied: 0 } }
+    : normalizeTeluguSpeechText(originalText);
+  const spokenText = norm.normalizedText;
+  if (!spokenText) {
     const err = new Error('EMPTY_TEXT');
     err.code = 'EMPTY_TEXT';
     err.status = 400;
     throw err;
   }
 
-  // Piper uses length_scale (lower = faster, higher = slower).
+  // Piper uses length_scale (lower = faster, higher = slower) and --sentence_silence (seconds).
   const safeSpeed = Math.max(0.7, Math.min(1.4, Number(speed) || 1.0));
   const lengthScale = Number((1 / safeSpeed).toFixed(3));
+  const safeSilence = Math.max(0.0, Math.min(1.0, Number(sentenceSilence ?? 0.35)));
   const tempWav = path.join(os.tmpdir(), `salugu-tts-${crypto.randomUUID()}.wav`);
   const startedAt = Date.now();
   activeJobs += 1;
@@ -167,6 +181,8 @@ export async function synthesizeTeluguSpeech({ text, voice = 'padmavathi', speed
           meta.configPath,
           '--length_scale',
           String(lengthScale),
+          '--sentence_silence',
+          String(safeSilence),
           '--output_file',
           tempWav,
         ],
@@ -226,7 +242,7 @@ export async function synthesizeTeluguSpeech({ text, voice = 'padmavathi', speed
       child.stdin.on('error', () => {
         // Handled by close/error listeners
       });
-      child.stdin.end(normalized, 'utf8');
+      child.stdin.end(spokenText, 'utf8');
     });
 
     const stat = await fs.promises.stat(tempWav);
@@ -253,7 +269,10 @@ export async function synthesizeTeluguSpeech({ text, voice = 'padmavathi', speed
       sampleRate: meta.sampleRate,
       bytes: buffer.length,
       latencyMs: Date.now() - startedAt,
-      normalizedChars: normalized.length,
+      normalizedChars: spokenText.length,
+      rawMode: Boolean(rawMode),
+      rulesApplied: norm.stats?.rulesApplied || 0,
+      sentenceSilence: safeSilence,
     };
   } finally {
     activeJobs = Math.max(0, activeJobs - 1);

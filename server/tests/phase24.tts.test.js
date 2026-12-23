@@ -48,7 +48,7 @@ describe('Phase 24 — Local Offline Piper Telugu TTS, Security & Script Sanitiz
     expect(res.body.data.provider).toBe('piper_local_offline');
     expect(res.body.data.paidBillingEnabled).toBe(false);
     expect(res.body.data.consumesGeminiQuota).toBe(false);
-    expect(res.body.data.limits.maxChars).toBe(600);
+    expect(res.body.data.limits.maxChars).toBe(1200);
     expect(res.body.data.limits.maxConcurrent).toBe(2);
     if (res.body.data.available) {
       expect(res.body.data.voices.length).toBeGreaterThanOrEqual(2);
@@ -72,7 +72,7 @@ describe('Phase 24 — Local Offline Piper Telugu TTS, Security & Script Sanitiz
 
     const tooLong = await request(app)
       .post('/api/v1/ai/tts/synthesize')
-      .send({ text: 'అ'.repeat(650), voice: 'padmavathi' });
+      .send({ text: 'అ'.repeat(1250), voice: 'padmavathi' });
     expect(tooLong.status).toBe(400);
   });
 

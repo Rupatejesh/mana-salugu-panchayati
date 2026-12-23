@@ -49,6 +49,113 @@ export function scrubSensitivePii(raw) {
   return { scrubbed, hadPii };
 }
 
+/**
+ * Fixes stray single cross-script Indic characters occasionally emitted by lightweight LLMs
+ * inside a Telugu sentence (e.g. Bengali `ন` U+09A8 inside `নమస్తే` -> Telugu `నమస్తే`),
+ * while preserving valid English, digits, Telugu, punctuation, and standalone foreign names/terms.
+ */
+const STRAY_INDIC_LOOKALIKES = {
+  '\u09A8': '\u0C28', // Bengali ন -> Telugu న
+  '\u09AE': '\u0C2E', // Bengali ম -> Telugu మ
+  '\u09B8': '\u0C38', // Bengali স -> Telugu స
+  '\u09A4': '\u0C24', // Bengali ত -> Telugu త
+  '\u0995': '\u0C15', // Bengali ক -> Telugu క
+  '\u0928': '\u0C28', // Devanagari न -> Telugu న
+  '\u092E': '\u0C2E', // Devanagari म -> Telugu మ
+  '\u0938': '\u0C38', // Devanagari स -> Telugu స
+  '\u0924': '\u0C24', // Devanagari त -> Telugu త
+};
+
+function isTeluguCodePoint(cp) {
+  return cp >= 0x0c00 && cp <= 0x0c7f;
+}
+
+function isNonTeluguIndicCodePoint(cp) {
+  return (
+    (cp >= 0x0900 && cp <= 0x0bff) || // Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil
+    (cp >= 0x0c80 && cp <= 0x0d7f) // Kannada, Malayalam
+  );
+}
+
+export function sanitizeUnexpectedScriptChars(text, responseLang = 'te') {
+  const input = String(text || '');
+  if (!input || responseLang !== 'te') return { sanitized: input, fixedCount: 0 };
+
+  let fixedCount = 0;
+  const chars = Array.from(input);
+  const out = [];
+
+  for (let i = 0; i < chars.length; i += 1) {
+    const ch = chars[i];
+    const cp = ch.codePointAt(0);
+    if (!isNonTeluguIndicCodePoint(cp)) {
+      out.push(ch);
+      continue;
+    }
+
+    const prevCp = i > 0 ? chars[i - 1].codePointAt(0) : -1;
+    const nextCp = i + 1 < chars.length ? chars[i + 1].codePointAt(0) : -1;
+    const prevIsTe = isTeluguCodePoint(prevCp);
+    const nextIsTe = isTeluguCodePoint(nextCp);
+
+    // Fix ONLY stray non-Telugu Indic characters embedded right next to Telugu codepoints
+    // (e.g., `নమస్తే` -> `నమస్తే`), preserving standalone multilingual words untouched!
+    if (prevIsTe || nextIsTe) {
+      if (STRAY_INDIC_LOOKALIKES[ch]) {
+        out.push(STRAY_INDIC_LOOKALIKES[ch]);
+        fixedCount += 1;
+      } else {
+        fixedCount += 1;
+      }
+    } else {
+      out.push(ch);
+    }
+  }
+
+  return { sanitized: out.join(''), fixedCount };
+}
+
+/**
+ * Normalizes Telugu civic text for natural offline Piper TTS pronunciation:
+ * - Strips markdown formatting & raw URLs so TTS never speaks "star star" or "https colon slash slash".
+ * - Expands local village names, legal terms & acronyms into natural Telugu phonetics.
+ */
+const TELUGU_PRONUNCIATION_MAP = [
+  [/\bSalugu\b/gi, 'సలుగు'],
+  [/\bPaderu\b/gi, 'పాడేరు'],
+  [/\bChintapalli\b/gi, 'చింతపల్లి'],
+  [/\bAraku\b/gi, 'అరకు'],
+  [/\bAlluri\s+Sitharama\s+Raju\b/gi, 'అల్లూరి సీతారామరాజు'],
+  [/\bGram\s*Sabha\b/gi, 'గ్రామ సభ'],
+  [/\bGram\s*Panchayat\b/gi, 'గ్రామ పంచాయతీ'],
+  [/\bPESA\b/g, 'పెసా'],
+  [/\bFRA\b/g, 'ఎఫ్ ఆర్ ఏ'],
+  [/\bASR\b/g, 'ఏ ఎస్ ఆర్'],
+  [/\bITDA\b/g, 'ఐ టి డి ఏ'],
+  [/\bPHC\b/g, 'పి హెచ్ సి'],
+  [/\bRTI\b/g, 'ఆర్ టి ఐ'],
+  [/\bAI\b/g, 'ఏ ఐ'],
+  [/\b1\/70\b/g, 'ఒకటి బై డెబ్బై'],
+  [/\b1\/1970\b/g, 'ఒకటి బై పందొమ్మిది వందల డెబ్బై'],
+  [/\bSALUGU\s*360°?\b/gi, 'సలుగు 360'],
+];
+
+export function normalizeTeluguPronunciation(text) {
+  let out = String(text || '');
+  // Strip URLs & markdown syntax
+  out = out.replace(/https?:\/\/\S+/gi, ' ');
+  out = out.replace(/[*_`#>~]+/g, ' ');
+  out = out.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  // Replace bullet dashes/vertical bars with brief natural pauses
+  out = out.replace(/[|·•]/g, ', ');
+  out = out.replace(/\s+-\s+/g, ', ');
+  out = sanitizeUnexpectedScriptChars(out, 'te').sanitized;
+  for (const [rx, replacement] of TELUGU_PRONUNCIATION_MAP) {
+    out = out.replace(rx, replacement);
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
+
 export function buildDomainGuardNotice(query, lang) {
   if (MEDICAL_KEYWORDS.test(query)) {
     return lang === 'te'

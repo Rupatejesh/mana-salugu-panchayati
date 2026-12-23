@@ -45,3 +45,8 @@ tmp/
 # Test artifacts
 playwright-report/
 test-results/
+
+# Isolated local offline TTS runtime, model binaries & generated audio (NEVER commit!)
+server/tts-runtime/
+*.onnx
+*.wav

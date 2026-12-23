@@ -4,10 +4,16 @@ import { z } from 'zod';
 import { validate } from '../../middleware/validate.js';
 import { runGlobalSearch } from '../search/search.service.js';
 import { SUGGESTED_QUERIES } from '../search/bilingualAliases.js';
-import { buildDomainGuardNotice, detectPromptInjection, scrubSensitivePii } from './aiSafety.js';
+import {
+  buildDomainGuardNotice,
+  detectPromptInjection,
+  sanitizeUnexpectedScriptChars,
+  scrubSensitivePii,
+} from './aiSafety.js';
 import { buildConversationalReply, resolveQueryWithContext } from './nlpEngine.js';
 import { SAFE_VOICE_COMMANDS } from './voiceCommands.js';
-import { generateGroundedAnswer, getAiProviderStatus } from './aiProvider.js';
+import { generateGroundedAnswer, getAiProviderStatusAsync } from './aiProvider.js';
+import { getPiperTtsStatus, synthesizeTeluguSpeech } from './ttsProvider.js';
 
 const router = Router();
 
@@ -34,23 +40,109 @@ const askSchema = z
     question: z.string().trim().min(2).max(400),
     lang: z.enum(['auto', 'en', 'te', 'mixed']).optional(),
     history: z.array(historyTurnSchema).max(6).optional(),
+    skipLlm: z.boolean().optional(),
   })
   .strict();
 
-router.get('/status', (_req, res) => {
-  res.json({
-    success: true,
-    data: {
-      ...getAiProviderStatus(),
-      suggestedQuestions: SUGGESTED_QUERIES.slice(0, 6),
-      voiceCommands: SAFE_VOICE_COMMANDS.map((c) => ({
-        id: c.id,
-        type: c.type,
-        target: c.target,
-        label: c.label,
-      })),
+const ttsLimiter = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: 25,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: {
+      code: 'TTS_RATE_LIMITED',
+      message: 'Too many speech synthesis requests. Please wait a moment.',
     },
-  });
+  },
+});
+
+const ttsSynthesizeSchema = z
+  .object({
+    text: z.string().trim().min(1).max(600),
+    voice: z.enum(['padmavathi', 'venkatesh']).default('padmavathi'),
+    speed: z.number().min(0.7).max(1.4).default(1.0),
+  })
+  .strict();
+
+router.get('/tts/status', (_req, res) => {
+  res.json({ success: true, data: getPiperTtsStatus() });
+});
+
+router.post(
+  '/tts/synthesize',
+  ttsLimiter,
+  validate({ body: ttsSynthesizeSchema }),
+  async (req, res, next) => {
+    try {
+      const { text, voice, speed } = req.validated.body;
+      const result = await synthesizeTeluguSpeech({ text, voice, speed });
+      res.setHeader('Content-Type', 'audio/wav');
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('X-TTS-Provider', 'piper_local_offline');
+      res.setHeader('X-TTS-Voice', result.voice);
+      res.setHeader('X-TTS-Sample-Rate', String(result.sampleRate));
+      res.setHeader('X-TTS-Latency-Ms', String(result.latencyMs));
+      res.setHeader('X-TTS-Consumes-Gemini-Quota', 'false');
+      return res.status(200).send(result.buffer);
+    } catch (err) {
+      if (err?.status === 503 || err?.code === 'PIPER_UNAVAILABLE') {
+        return res.status(503).json({
+          success: false,
+          error: {
+            code: 'PIPER_UNAVAILABLE',
+            message: 'Local offline Piper Telugu TTS runtime is not available on this host.',
+          },
+        });
+      }
+      if (err?.status === 429 || err?.code === 'TTS_BUSY') {
+        return res.status(429).json({
+          success: false,
+          error: {
+            code: 'TTS_BUSY',
+            message: 'Speech synthesizer is busy. Please retry in a moment.',
+          },
+        });
+      }
+      if (err?.status === 504 || err?.code === 'TTS_TIMEOUT') {
+        return res.status(504).json({
+          success: false,
+          error: { code: 'TTS_TIMEOUT', message: 'Speech synthesis timed out.' },
+        });
+      }
+      if (err?.status === 400) {
+        return res.status(400).json({
+          success: false,
+          error: { code: err.code || 'TTS_INVALID_INPUT', message: 'Invalid TTS input.' },
+        });
+      }
+      return next(err);
+    }
+  }
+);
+
+router.get('/status', async (_req, res, next) => {
+  try {
+    const status = await getAiProviderStatusAsync();
+    res.json({
+      success: true,
+      data: {
+        ...status,
+        ttsLocal: getPiperTtsStatus(),
+        suggestedQuestions: SUGGESTED_QUERIES.slice(0, 6),
+        voiceCommands: SAFE_VOICE_COMMANDS.map((c) => ({
+          id: c.id,
+          type: c.type,
+          target: c.target,
+          label: c.label,
+        })),
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
 });
 
 router.post('/ask', aiLimiter, validate({ body: askSchema }), async (req, res, next) => {
@@ -152,7 +244,8 @@ router.post('/ask', aiLimiter, validate({ body: askSchema }), async (req, res, n
     // 4. Retrieve ONLY eligible public, non-restricted, non-withdrawn KB records
     const { items } = await runGlobalSearch({ q: nlp.effectiveSearchQuery, page: 1, limit: 5 });
     const guardNotice = buildDomainGuardNotice(nlp.effectiveSearchQuery, responseLang);
-    const status = getAiProviderStatus();
+    const status = await getAiProviderStatusAsync();
+    const skipLlm = Boolean(req.validated.body.skipLlm);
 
     // 5. Abstain honestly if zero reliable evidence exists
     if (items.length === 0) {
@@ -183,10 +276,11 @@ router.post('/ask', aiLimiter, validate({ body: askSchema }), async (req, res, n
       });
     }
 
-    // 6. Optional external Gemini generation (falls back cleanly to KB mode on failure/quota)
+    // 6. Optional external Gemini generation (falls back cleanly to KB mode on skip/failure/quota)
     let answer = null;
-    let activeMode = 'kb_search_only';
-    if (status.providerConfigured) {
+    let activeMode = skipLlm ? 'kb_search_fallback' : 'kb_search_only';
+    let fallbackReason = skipLlm ? 'requested_kb_fallback' : null;
+    if (status.providerConfigured && !skipLlm) {
       try {
         answer = await generateGroundedAnswer({
           question: scrubbed,
@@ -195,10 +289,18 @@ router.post('/ask', aiLimiter, validate({ body: askSchema }), async (req, res, n
           citations: items,
           history,
         });
-        if (answer) activeMode = 'gemini_enabled';
-      } catch {
+        if (answer) {
+          answer = sanitizeUnexpectedScriptChars(answer, responseLang).sanitized;
+          activeMode = 'gemini_enabled';
+        } else {
+          activeMode = 'kb_search_fallback';
+          fallbackReason = 'empty_provider_response';
+        }
+      } catch (err) {
         answer = null;
         activeMode = 'kb_search_fallback';
+        fallbackReason =
+          err?.message === 'DAILY_QUOTA_REACHED' ? 'daily_quota_reached' : 'provider_unavailable';
       }
     }
 
@@ -212,15 +314,24 @@ router.post('/ask', aiLimiter, validate({ body: askSchema }), async (req, res, n
           ? 'మీ మునుపటి ప్రశ్న ఆధారంగా, '
           : 'Based on your previous question, '
         : '';
+      const modeNote =
+        activeMode === 'kb_search_fallback'
+          ? isTe
+            ? 'నాలెడ్జ్ బేస్ రిట్రీవల్ ఫాల్‌బ్యాక్ మోడ్'
+            : 'KB retrieval fallback mode'
+          : isTe
+            ? 'నాలెడ్జ్ బేస్ మోడ్'
+            : 'KB retrieval mode';
       answer = isTe
-        ? `${contextPrefix}సలుగు 360° పబ్లిక్ సమాచారంలో ${items.length} సంబంధిత ఆధారాలు లభించాయి: ${topTitles}. క్రింది మూల ఆధారాలను పరిశీలించండి.`
-        : `${contextPrefix}I found ${items.length} matching public SALUGU 360° records: ${topTitles}. Please review the cited sources below (KB retrieval mode — external AI disabled).`;
+        ? `${contextPrefix}సలుగు 360° పబ్లిక్ సమాచారంలో ${items.length} సంబంధిత ఆధారాలు లభించాయి: ${topTitles}. క్రింది మూల ఆధారాలను పరిశీలించండి (${modeNote}).`
+        : `${contextPrefix}I found ${items.length} matching public SALUGU 360° records: ${topTitles}. Please review the cited sources below (${modeNote}).`;
     }
 
     res.json({
       success: true,
       data: {
         mode: activeMode,
+        fallbackReason,
         abstained: false,
         hadPii,
         guardNotice,

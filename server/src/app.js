@@ -89,6 +89,13 @@ export function createApp() {
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id'],
+      exposedHeaders: [
+        'X-TTS-Provider',
+        'X-TTS-Voice',
+        'X-TTS-Sample-Rate',
+        'X-TTS-Latency-Ms',
+        'X-TTS-Consumes-Gemini-Quota',
+      ],
     })
   );
 

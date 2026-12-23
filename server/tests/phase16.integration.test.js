@@ -21,7 +21,12 @@ import { PERMISSIONS, ROLES } from '../src/seeds/rbac.data.js';
 import { runCommunitySeed } from '../src/seeds/seedCommunity.js';
 import { runHeritageSeed } from '../src/seeds/seedHeritage.js';
 import { signAccessToken } from '../src/utils/jwt.js';
-import { generateGroundedAnswer } from '../src/modules/ai/aiProvider.js';
+import {
+  consumeDailyQuotaAtomic,
+  generateGroundedAnswer,
+  resetDailyQuotaForTest,
+} from '../src/modules/ai/aiProvider.js';
+import { AiQuotaUsage } from '../src/models/index.js';
 import { scrubSensitivePii } from '../src/modules/ai/aiSafety.js';
 
 let mongod;
@@ -246,6 +251,48 @@ describe('Phase 16 — Bilingual Search, Notifications & SALUGU AI SAHAYAKUDU', 
     expect(ok.body.data.guardNotice).toMatch(/not a doctor/i);
     expect(ok.body.data.citations.length).toBeGreaterThan(0);
     expect(ok.body.data.citations[0].url).toBe('/health');
+
+    // Genuine KB retrieval fallback option (skipLlm: true) returns real citations with 0 LLM calls
+    const fb = await request(app)
+      .post('/api/v1/ai/ask')
+      .send({ question: 'coffee cultivation', skipLlm: true, lang: 'en' });
+    expect(fb.status).toBe(200);
+    expect(fb.body.data.mode).toBe('kb_search_fallback');
+    expect(fb.body.data.fallbackReason).toBe('requested_kb_fallback');
+    expect(fb.body.data.citations.length).toBeGreaterThan(0);
+  });
+
+  it('persists Gemini quota atomically in MongoDB and prevents concurrent over-limit usage', async () => {
+    await resetDailyQuotaForTest();
+    // Fire 10 concurrent consumers against a strict limit of 3
+    const attempts = await Promise.all(
+      Array.from({ length: 10 }, () => consumeDailyQuotaAtomic(3))
+    );
+    const allowed = attempts.filter((a) => a.allowed);
+    const denied = attempts.filter((a) => !a.allowed);
+    expect(allowed).toHaveLength(3);
+    expect(denied).toHaveLength(7);
+
+    const doc = await AiQuotaUsage.findOne({ provider: 'gemini' }).lean();
+    expect(doc).not.toBeNull();
+    expect(doc.count).toBe(3);
+
+    const status = await request(app).get('/api/v1/ai/status');
+    expect(status.status).toBe(200);
+    expect(status.body.data.quotaPersisted).toBe(true);
+    expect(status.body.data.dailyUsed).toBe(3);
+
+    await resetDailyQuotaForTest();
+  });
+
+  it('refuses to reset quota in production environment', async () => {
+    const prevEnv = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+    try {
+      await expect(resetDailyQuotaForTest()).rejects.toThrow(/forbidden in production/i);
+    } finally {
+      process.env.NODE_ENV = prevEnv;
+    }
   });
 
   it('handles mocked Gemini provider responses cleanly when explicitly configured', async () => {

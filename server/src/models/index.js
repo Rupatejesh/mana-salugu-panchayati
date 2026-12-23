@@ -64,6 +64,7 @@ export {
   PROPOSAL_TYPES,
 } from './CommunityProposal.model.js';
 export { AuditLog } from './AuditLog.model.js';
+export { AiQuotaUsage } from './AiQuotaUsage.model.js';
 export { VerificationRecord } from './VerificationRecord.model.js';
 export { Setting } from './Setting.model.js';
 export { VERIFICATION_STATUSES } from './shared.schemas.js';

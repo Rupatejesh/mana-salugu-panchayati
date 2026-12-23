@@ -101,10 +101,6 @@ export async function generateGroundedAnswer({
   const status = getAiProviderStatus();
   if (!status.providerConfigured) return null;
 
-  if (!checkAndConsumeDailyQuota()) {
-    throw new Error('DAILY_QUOTA_REACHED');
-  }
-
   const contextBlock = citations
     .map(
       (c, i) =>
@@ -139,6 +135,11 @@ export async function generateGroundedAnswer({
 
   let lastErr = null;
   for (const modelName of candidateModels) {
+    // Count EVERY outgoing provider attempt (including transient fallback retries) toward AI_DAILY_LIMIT.
+    if (!checkAndConsumeDailyQuota()) {
+      throw new Error('DAILY_QUOTA_REACHED');
+    }
+
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       modelName
     )}:generateContent`;

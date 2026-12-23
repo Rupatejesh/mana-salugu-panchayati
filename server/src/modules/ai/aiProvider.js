@@ -10,13 +10,14 @@
  * Current recommended default model: `gemini-3.8-flash` (configurable via GEMINI_MODEL).
  * Note: Free-tier Gemini requests may be used by Google to improve models; do not send PII.
  */
-const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
+const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 const DAILY_LIMIT = Math.max(1, Number(process.env.AI_DAILY_LIMIT || 100));
 const MAX_OUTPUT_TOKENS = Math.max(
   100,
   Math.min(800, Number(process.env.AI_MAX_OUTPUT_TOKENS || 400))
 );
-const TIMEOUT_MS = Math.max(2000, Math.min(15000, Number(process.env.AI_TIMEOUT_MS || 8000)));
+const TIMEOUT_MS = Math.max(2000, Math.min(15000, Number(process.env.AI_TIMEOUT_MS || 10000)));
 
 let usageDay = new Date().toISOString().slice(0, 10);
 let dailyCount = 0;
@@ -130,41 +131,57 @@ export async function generateGroundedAnswer({
       : 'Respond naturally and clearly in simple Indian English.',
   ].join(' ');
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    status.model
-  )}:generateContent`;
+  const primaryModel = status.model || DEFAULT_GEMINI_MODEL;
+  const candidateModels = [
+    primaryModel,
+    ...FALLBACK_MODELS.filter((m) => m !== primaryModel),
+  ].slice(0, 2);
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  try {
-    const res = await fetchImpl(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': process.env.GEMINI_API_KEY,
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemInstruction }] },
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              {
-                text: `${safeHistory ? `<SESSION_HISTORY>\n${safeHistory}\n</SESSION_HISTORY>\n\n` : ''}<REFERENCE_DATA>\n${contextBlock}\n</REFERENCE_DATA>\n\nQuestion: ${question}`,
-              },
-            ],
-          },
-        ],
-        generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS, temperature: 0.2 },
-      }),
-      signal: controller.signal,
-    });
+  let lastErr = null;
+  for (const modelName of candidateModels) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      modelName
+    )}:generateContent`;
 
-    if (!res.ok) throw new Error(`PROVIDER_HTTP_${res.status}`);
-    const json = await res.json();
-    const answerText = json?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    return answerText || null;
-  } finally {
-    clearTimeout(timer);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetchImpl(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': process.env.GEMINI_API_KEY,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                {
+                  text: `${safeHistory ? `<SESSION_HISTORY>\n${safeHistory}\n</SESSION_HISTORY>\n\n` : ''}<REFERENCE_DATA>\n${contextBlock}\n</REFERENCE_DATA>\n\nQuestion: ${question}`,
+                },
+              ],
+            },
+          ],
+          generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS, temperature: 0.2 },
+        }),
+        signal: controller.signal,
+      });
+
+      if (!res.ok) {
+        lastErr = new Error(`PROVIDER_HTTP_${res.status}`);
+        // Retry fallback model only on transient overload / rate limit.
+        if (res.status === 503 || res.status === 429) continue;
+        throw lastErr;
+      }
+      const json = await res.json();
+      const answerText = json?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (answerText) return answerText;
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw lastErr || new Error('PROVIDER_UNAVAILABLE');
 }

@@ -4,7 +4,8 @@
 
 ## Recommended Model & Pricing Reality (Verified 2026)
 
-- **Default Configurable Model:** `gemini-3.8-flash` (primary recommended Flash workhorse; also supports `gemini-2.5-flash` via `GEMINI_MODEL`).
+- **Verified Active Free-Tier Model:** **`gemini-3.5-flash-lite`** *(live tested `200` on owner's key in Telugu, English, mixed TE-EN, and Romanized follow-up; `gemini-3.8-flash` experienced `503` high demand on free tier)*.
+- **Automatic Transient Fallback:** On `503`/`429` overload, `aiProvider.js` automatically tries `gemini-3.1-flash-lite`, then falls back gracefully to **`kb_search_fallback`** (zero broken UX!).
 - **Google AI Studio Free Tier:** Available with strict RPM/TPM rate limits; **important privacy caveat:** content sent on the Free Tier *may* be used by Google to improve models. Never send citizen PII (Aadhaar, phone, bank details, medical records).
 - **Paid Pay-As-You-Go Tier:** Intro rate `$0.75 / 1M input` & `$3.75 / 1M output` (through Dec 31, 2026; standard `$1.50 / $7.50` from Jan 1, 2027); paid tier keeps prompts private from model training.
 

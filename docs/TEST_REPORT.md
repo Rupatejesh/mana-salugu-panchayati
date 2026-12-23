@@ -164,3 +164,15 @@
 - **Simulated CI Backend Suite (`MONGODB_URI='PASTE_YOUR_TEST_PLACEHOLDER'`):** **`17/17` files · `85/85` passed** (`20.07s`)
 - **Frontend Lint, Parity & Build:** `0` errors · `1/1` passed · `vite build` **`12.36s`**
 - **Prod Audits:** `server` `0` vulns · `client` `0` vulns
+
+## Live Gemini Integration Verification (December 23, 2026)
+
+- **Key Safety:** Accidentally placed key was moved safely from tracked `server/.env.example` → Git-ignored `server/.env` **before any commit** (`git diff server/.env.example` confirmed empty, zero key values printed or committed).
+- **Available Models (`GET /v1beta/models`, 0 generation tokens):** `HTTP 200`, `75` models visible. `gemini-3.8-flash` returned `503` (high demand on free tier); **`gemini-3.5-flash-lite`** responded **`200`** cleanly with natural Telugu! Added transient `503`/`429` fallback (`gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `kb_search_fallback`) and raised default timeout `8s → 10s`.
+- **Live Multilingual RAG Tests (`salugu360` Atlas + `gemini-3.5-flash-lite`):**
+  - `TE` (`1/70 చట్టం`): **`gemini_enabled`** (`2.5s`, `5` citations, legal guard active)
+  - `EN` (`Sickle Cell HbSS vs HbAS`): **`kb_search_fallback`** (verified graceful timeout fallback, `5` citations, `104`/`108` guard)
+  - `MIXED` (`te-en` coffee): **`gemini_enabled`** (`5.9s`, `5` citations, natural bilingual Telugu+English)
+  - `ROMAN_FOLLOWUP` (`mana ooru rythu koffee vyavasayam` → `tell me more details`): **`gemini_enabled`**, **`usedContext: true`**, `5` citations
+  - `INJECTION`: **`safety_refusal`** (`3ms`, `0` API calls)
+  - `PII_SCRUB` (Aadhaar-like 12 digits): **`hadPii: true`**, redacted before LLM call, honest abstention

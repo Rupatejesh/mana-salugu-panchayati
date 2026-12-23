@@ -6,9 +6,9 @@
 
 - **Repository URL:** `https://github.com/Rupatejesh/mana-salugu-panchayati` (**Private**)
 - **Owner / Branch:** `Rupatejesh` · `main`
-- **Verified Remote Commit SHA (`git ls-remote origin refs/heads/main`):** **`12bba4d98f01f98024cf5a07dd100abc87b862f7`** (exact match with local `HEAD`)
+- **Verified Remote Commit SHA (`git ls-remote origin refs/heads/main`):** **`638b2f1c1bab34f9bda41a77a0c20ba804aba76f`** (exact match with local `HEAD`)
 - **Multi-Account Auth Setup:** Repo-local GCM scoping (`credential.https://github.com.username=Rupatejesh`, `useHttpPath=true`, URL `https://Rupatejesh@github.com/...`). Global Git config & `laluprasadgollori`'s saved credential left 100% untouched.
-- **Hosted GitHub Actions CI:** Automatically triggered on push to `main` (`server-ci`, `client-ci`, `docker-build-check`). Because the repo is private and `gh` CLI is not installed, owner checks the Actions tab directly.
+- **Hosted GitHub Actions CI:** **`SALUGU 360 CI #2` — ✅ GREEN (`1m 29s`)** on commit `638b2f1` (confirmed by owner). Note: owner verifies individual 3-job checkmarks & absence of Node 20 deprecation warnings inside the run UI.
 
 ## Pre-Publication Security Audit
 

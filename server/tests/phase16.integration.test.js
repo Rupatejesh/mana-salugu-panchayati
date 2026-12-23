@@ -210,6 +210,8 @@ describe('Phase 16 — Bilingual Search, Notifications & SALUGU AI SAHAYAKUDU', 
   });
 
   it('blocks prompt injection, scrubs Aadhaar/phone PII, abstains on unknowns & grounds KB citations', async () => {
+    delete process.env.AI_PROVIDER;
+    delete process.env.GEMINI_API_KEY;
     const status = await request(app).get('/api/v1/ai/status');
     expect(status.body.data.mode).toBe('kb_search_only');
     expect(status.body.data.persistsConversations).toBe(false);

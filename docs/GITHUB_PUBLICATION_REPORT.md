@@ -1,6 +1,14 @@
 # GitHub Publication Audit & Status Report (Phase 22)
 
-> **Status:** **LOCAL COMMIT READY — REMOTE PUSH AWAITING OWNER REPOSITORY CREATION / LOGIN**
+> **Status:** **PUBLISHED TO PRIVATE GITHUB REPOSITORY — CI TRIGGERED (Awaiting Owner Confirmation of Actions Tab)**
+
+## Published Repository Verification
+
+- **Repository URL:** `https://github.com/Rupatejesh/mana-salugu-panchayati` (**Private**)
+- **Owner / Branch:** `Rupatejesh` · `main`
+- **Verified Remote Commit SHA (`git ls-remote origin refs/heads/main`):** **`12bba4d98f01f98024cf5a07dd100abc87b862f7`** (exact match with local `HEAD`)
+- **Multi-Account Auth Setup:** Repo-local GCM scoping (`credential.https://github.com.username=Rupatejesh`, `useHttpPath=true`, URL `https://Rupatejesh@github.com/...`). Global Git config & `laluprasadgollori`'s saved credential left 100% untouched.
+- **Hosted GitHub Actions CI:** Automatically triggered on push to `main` (`server-ci`, `client-ci`, `docker-build-check`). Because the repo is private and `gh` CLI is not installed, owner checks the Actions tab directly.
 
 ## Pre-Publication Security Audit
 

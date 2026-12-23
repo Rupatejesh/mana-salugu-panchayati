@@ -2,6 +2,13 @@
 
 All notable changes are recorded chronologically.
 
+## [1.0.0-rc.1 + CI Fix] — 2026-12-23 (GitHub Actions CI #1 Root Cause & Node 24 Upgrade)
+
+### Fixed
+- **Root Cause Fix (`server/src/config/db.js`):** Updated `getDatabaseStatus()` to check actual `mongoose.connection.readyState === 1` first so isolated CI `MongoMemoryServer` runs (with empty `MONGODB_URI`) report truthful readiness — resolved all 5 failures in `db.integration.test.js` & `wards.integration.test.js` (`85/85` passed under simulated CI env).
+- **Node 20 Deprecation Warnings Resolved (`.github/workflows/ci.yml`):** Upgraded to official live-verified Node 24 SHA-pinned releases (`actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0` and `actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0`), keeping `permissions: { contents: read }`.
+- Created `docs/GITHUB_CI_FAILURE_RESOLUTION_REPORT.md`.
+
 ## [1.0.0-rc.1 + Phase 23] — 2026-12-23 (Mobile WebP Optimization, Branch `main` & Owner Integration Prep)
 
 ### Improved & Verified

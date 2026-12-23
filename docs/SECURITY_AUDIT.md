@@ -1,6 +1,6 @@
 # Security Audit — SALUGU 360°
 
-> **Last Audited:** December 23, 2026 (Phase 22 — Voice Privacy, Allowlisted Commands & Git Secret Scan Verified)
+> **Last Audited:** December 23, 2026 (CI #1 Fix — `actions/checkout` v5.1.0 & `actions/setup-node` v6.5.0 SHA-Pinned, `0` Prod Vulns)
 
 ## Phase 22 Controls Implemented & Verified
 

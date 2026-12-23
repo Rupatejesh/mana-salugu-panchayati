@@ -72,8 +72,20 @@ export async function disconnectDatabase() {
 
 /**
  * Returns safe database readiness status with zero credential leakage.
+ * Checks actual live Mongoose connection state first so isolated test connections
+ * (e.g. MongoMemoryServer in CI with no MONGODB_URI env) report truthfully as ready.
  */
 export function getDatabaseStatus() {
+  const readyState = mongoose.connection.readyState;
+  if (readyState === 1) {
+    return {
+      configured: true,
+      ready: true,
+      state: READY_STATE_LABELS[1],
+      database: mongoose.connection.name || env.dbName,
+    };
+  }
+
   if (!env.mongoConfigured) {
     return {
       configured: false,
@@ -83,11 +95,10 @@ export function getDatabaseStatus() {
     };
   }
 
-  const readyState = mongoose.connection.readyState;
   return {
     configured: true,
-    ready: readyState === 1,
+    ready: false,
     state: READY_STATE_LABELS[readyState] ?? 'unknown',
-    database: readyState === 1 ? mongoose.connection.name : env.dbName,
+    database: env.dbName,
   };
 }

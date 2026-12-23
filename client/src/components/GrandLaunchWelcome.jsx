@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Music2, Sparkles, WifiOff, X } from 'lucide-react';
 import { useAccessibility } from '../context/useAccessibility';
@@ -41,6 +42,7 @@ const SPARKLES = [
  */
 export function GrandLaunchWelcome() {
   const { i18n } = useTranslation();
+  const { pathname } = useLocation();
   const isTe = i18n.language === 'te';
   const { reduceMotion, lowBandwidth, toggleLowBandwidth } = useAccessibility();
   const { openDrawer } = useAnthem();
@@ -49,18 +51,21 @@ export function GrandLaunchWelcome() {
   const staticMode = reduceMotion || lowBandwidth;
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY) !== '1') {
-        setVisible(true);
+    // Only auto-show cinematic intro on homepage `/` so deep-links stay blazing fast on mobile.
+    if (pathname === '/') {
+      try {
+        if (sessionStorage.getItem(STORAGE_KEY) !== '1') {
+          setVisible(true);
+        }
+      } catch {
+        setVisible(false);
       }
-    } catch {
-      setVisible(false);
     }
 
     const onReplay = () => setVisible(true);
     window.addEventListener(REPLAY_LAUNCH_EVENT, onReplay);
     return () => window.removeEventListener(REPLAY_LAUNCH_EVENT, onReplay);
-  }, []);
+  }, [pathname]);
 
   const dismiss = useCallback(() => {
     try {
@@ -92,12 +97,19 @@ export function GrandLaunchWelcome() {
       {/* 1. Realistic Eastern Ghats Village Dawn Scene (WebP + JPG fallback) */}
       {!lowBandwidth ? (
         <picture className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden">
-          <source srcSet="/images/launch/eastern-ghats-village-dawn.webp" type="image/webp" />
+          <source
+            srcSet="/images/launch/eastern-ghats-village-dawn-mobile.webp 760w, /images/launch/eastern-ghats-village-dawn.webp 1440w"
+            sizes="100vw"
+            type="image/webp"
+          />
           <img
             src="/images/launch/eastern-ghats-village-dawn.jpg"
             alt=""
             aria-hidden="true"
+            width="1440"
+            height="810"
             fetchPriority="high"
+            decoding="async"
             className={`h-full w-full object-cover object-center ${
               staticMode ? '' : 'anim-ken-burns'
             }`}

@@ -174,12 +174,19 @@ export function HomePage() {
       <section className="relative overflow-hidden border-b border-sand-200 bg-forest-950 text-ivory-50">
         {!lowBandwidth && (
           <picture className="pointer-events-none absolute inset-0 h-full w-full">
-            <source srcSet="/images/launch/eastern-ghats-hero-mist.webp" type="image/webp" />
+            <source
+              srcSet="/images/launch/eastern-ghats-hero-mist-mobile.webp 760w, /images/launch/eastern-ghats-hero-mist.webp 1440w"
+              sizes="100vw"
+              type="image/webp"
+            />
             <img
               src="/images/launch/eastern-ghats-hero-mist.jpg"
               alt=""
               aria-hidden="true"
+              width="1440"
+              height="810"
               fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover object-center opacity-55"
             />
           </picture>
@@ -312,7 +319,7 @@ export function HomePage() {
             )}
           </div>
 
-          <div className="mt-5 rounded-2xl border border-sand-200 bg-surface p-6 shadow-card">
+          <div className="mt-5 min-h-[190px] rounded-2xl border border-sand-200 bg-surface p-6 shadow-card">
             {isLoading && (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true">
                 {[1, 2, 3, 4].map((n) => (

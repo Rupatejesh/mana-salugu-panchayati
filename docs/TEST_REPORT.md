@@ -147,3 +147,13 @@
 - **Total Automated Tests:** **`104/104` passed**
 - **2-Session Chrome WebRTC Media Check:** `connected` / `ice: connected` / `audio: live` (loopback fake devices; cross-network physical test awaits TURN)
 - **Formal Lighthouse (Prod Build):** Desktop `/` `99/100/96/100`, `/community-media` `99/100/96/100`, `/connect` `96/100/96/100` (`CLS 0.091`), `/ai-assistant` `99/100/96/100` · Mobile `/ai-assistant` `99/100/96/100`, `/community-media` `81/100/96/100` (`CLS 0`), `/connect` `81/100/96/100` (`CLS 0`), `/` `81/100/96/100` (`CLS 0.168`)
+
+## Phase 23 Mobile Performance & Regression Re-Run (December 23, 2026)
+
+- **Server Tests:** `17/17` files · **`85/85` passed** (`16.53s`)
+- **Client Parity & Build:** `1/1` passed · `vite build` `11.27s`
+- **Unified Live-Atlas Playwright E2E:** **`18/18` passed in `1.5m`** (`0` failures, `0` retries)
+- **Lighthouse Re-Audit (Prod Build):**
+  - Mobile: `/` **`87`** (`CLS 0.168`), `/community-media` **`87`** (`CLS 0`), `/connect` **`88`** (`CLS 0`)
+  - Desktop: `/` **`99`** (`CLS 0.047`), `/community-media` **`98`** (`CLS 0.047`), `/connect` **`97`** (`CLS 0.091`)
+  - All 6 audits: **`100/100` Accessibility, `96` Best Practices, `100/100` SEO**

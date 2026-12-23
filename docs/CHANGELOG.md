@@ -2,6 +2,15 @@
 
 All notable changes are recorded chronologically.
 
+## [1.0.0-rc.1 + Phase 23] — 2026-12-23 (Mobile WebP Optimization, Branch `main` & Owner Integration Prep)
+
+### Improved & Verified
+- Verified local commit `f4078159a6b03ac42fa6596c9ea110505cf432ac`, `0` secrets across Git history, renamed branch `master → main`, live Atlas `salugu360` strict TLS connected.
+- Verified `gemini-3.8-flash` as a stable current production model via official `ai.google.dev` documentation.
+- Added responsive mobile WebP variants (`eastern-ghats-village-dawn-mobile.webp` `66.2 KB`, `eastern-ghats-hero-mist-mobile.webp` `16.9 KB`), scoped auto-launch overlay to `/` for fast deep-links, reserved profile card height on `HomePage.jsx`.
+- **Lighthouse Mobile Perf jumped `+6 to +7` points:** `/` `81 → 87`, `/community-media` `81 → 87` (`CLS 0`), `/connect` `81 → 88` (`CLS 0`); Desktop `97–99`; `100/100` A11y & SEO across all audits.
+- Re-verified full **`104/104`** automated regression baseline (`17/17` server `85/85`, `1/1` parity, `18/18` unified live-Atlas Playwright).
+
 ## [1.0.0-rc.1 + Phase 22] — 2026-12-23 (Hybrid Bilingual NLP Voice Assistant, Bug Resolution, Perf & GitHub Prep)
 
 ### Added & Improved
